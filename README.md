@@ -1,0 +1,47 @@
+# Stagecue Developer Studio
+
+Create, rehearse and debug interactive stories on Windows. Start with an empty library or import a local Stagecue adventure (.srs). Edit cues, attach a SceneMax project, test speech recognition and export a browser ZIP for itch.io. There is no online story catalog in Studio.
+
+[User guide](installer/User-guide.md) · [Code signing policy](SIGNING.md) · [MIT license](LICENSE)
+
+## Try the editor
+
+Use Windows x64, Node.js 22.12 or later, npm and Python 3.10 x64. From the repository root in PowerShell, run the following commands.
+
+```powershell
+python -m venv .venv
+npm ci --ignore-scripts
+python scripts/prepare.py
+npm run dev
+```
+
+Open http://127.0.0.1:5173/ in Chrome or Edge. The development preview uses browser storage. Native speech recognition, the disk library, multiplayer services and one-click itch.io export require the desktop package. The preparation script retrieves the public SceneMax web runtime with SHA-256 checks and generates a speaker test tone. If hashes change, review the upstream release before updating scripts/runtime.json.
+
+## Check a change
+
+```powershell
+python scripts/audit.py
+python tests/speech.py
+npm run build
+node tests/studio.mjs
+```
+
+The browser test uses Chrome. The speech test uses local substitutes for both providers. The publication check reads the Git index. Review the staged diff and run a separate secret scanner before publishing. Never commit stories, recordings, local settings, API keys, certificates or build output.
+
+## Build Windows installers
+
+Use a separate clean clone for each build. Install Git, Python 3.10 x64 on PATH, Node 22, Rust stable MSVC with Cargo, Visual Studio C++ build tools with the x64 CRT, .NET Framework 4.x and Inno Setup 6. Use PowerShell from the repository root.
+
+```powershell
+./installer/build.ps1
+# In a second clean clone for Hebrew
+./installer/build.ps1 -HebrewOnly
+```
+
+Find unsigned installers in release/. Allow several GB for downloads and compilation. The multilingual edition includes English, German and Spanish recognition. The separate Hebrew edition includes Hebrew recognition and voices. The scripts build the gateway from a pinned [SceneMax source revision](https://github.com/scenemax3d/scenemax3d-desktop/tree/14ee46999ffe8c586f4a4802c317d07915d215f7) and use its Windows relay. The player bindings and WebAssembly come from studio.abartza.com. Other build inputs include WebView2, embedded CPython, Python packages, Vosk, Whisper and Hebrew models. Third-party software and models retain their own terms. See [voice notices](installer/TTS-notices.txt), [Renikud](https://github.com/thewh1teagle/renikud) for service/renikud_impl.py and the notices produced by the installer.
+
+## Speech and privacy
+
+Studio starts with local voices. To use ElevenLabs, enter your own key in General Settings for this session. Only the local service receives the key from the settings form. It sends the key to ElevenLabs for synthesis and reports only the enabled state back to the UI. Clear it in settings or quit Studio. The key is never a story field. Generated audio may be cached or included in exports.
+
+Microphone recognition uses the configured recognizer. Browser speech services may process audio remotely. Online actions include optional ElevenLabs synthesis, YouTube playback, opening links and downloading the current player for itch.io export. The exporter builds the ZIP locally. Review your story and recordings before publishing.

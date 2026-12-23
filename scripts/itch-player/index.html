@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · Stagecue</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#142a2b;color:#fff4de;font:16px/1.45 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:12px 20px 20px}header,footer,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;padding:0 0 10px;font-weight:700}a{color:#ffda92;text-underline-offset:3px}#stage{position:relative;height:0;background:#221f1e center/contain no-repeat ;overflow:hidden;border-radius:6px}iframe{width:100%;height:100%;border:0}h1{font:normal clamp(26px,4vw,44px)/1.1 Georgia,serif;margin:14px 0 7px}#line{font:clamp(17px,2.5vw,25px)/1.35 Georgia,serif;margin:8px 0 12px;color:#ffe6a7}#role{margin:12px 0 0;color:#b3d3c9;font-weight:650}button,.primary{padding:9px 16px;border-radius:5px;border:1px solid #9ea9a1;background:transparent;color:#fff4de;cursor:pointer;font:600 15px system-ui}.primary,#start,#next{background:#f6cf89;color:#182728;border-color:#f6cf89}.primary{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}button:disabled{opacity:.6}#status{font-size:14px;margin:9px 0;color:#c8d9d2}[hidden]{display:none!important}@media(max-height:440px){#stage{height:100px}main{padding:8px 14px}}
+
+
+body:not(.playing) main{max-width:760px;padding:clamp(14px,5vw,50px)}
+body:not(.playing) #stage{height:0}
+#intro{margin:5vh 0 1.5rem}
+select{font:inherit;padding:.5em;border-radius:5px;max-width:100%}
+</style></head>
+<body><main>
+<header>Stagecue <a class="gallery" href="https://stagecue.abartza.com/scenes?utm_source=itchio" target="_blank" rel="noopener">Explore more adventures ↗</a></header>
+<div id="stage"></div>
+<section id="intro">
+<h1 dir="auto">__TITLE__</h1>
+<div id="caption"><p id="line" dir="auto">__INTRO__</p><p id="role">Choose your role</p></div>
+<select id="edition" aria-label="Role and language">__OPTIONS__</select>
+</section>
+<div class="actions">
+<button id="start" disabled>Start rehearsal</button>
+<button id="next" hidden>I’ve read my line</button>
+<button id="mic" hidden>Use microphone</button>
+<button id="retry" hidden>Retry</button>
+<a class="gallery" id="more" hidden target="_blank" rel="noopener">Play another adventure</a>
+</div>
+<div id="status" role="status"></div>
+</main><script type="module" src="play.js"></script></body></html>

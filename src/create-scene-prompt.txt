@@ -1,0 +1,20 @@
+How to build a Stagecue .srs file
+A .srs is a ZIP archive. Use Stagecue’s Adventure Editor and Export Adventure File, or follow the actual package writer and script schema linked below. A single-script archive has stagecue.json (format "StageCue", version 1), show.json and all referenced media at their exact asset paths. An optional SceneMax attachment goes under scene/ with game-manifest.json and its resources. For multiple scripts, the root stagecue.json uses version 2 with title, scriptCount and active (zero-based index). Each scripts/0/, scripts/1/, etc. directory contains a complete version 1 package. Put the manifest at the archive root.
+
+Minimal single-script example showing a missing-recording fallback (UTF-8 JSON):
+stagecue.json: {"format":"StageCue","version":1,"media":{}}
+show.json: {"schemaVersion":"1.0","showId":"lesson","title":"Lesson","language":"he-IL","startStateId":"1","recognition":{},"assets":[],"states":[{"id":"1","kind":"human_line","actor":"א","expectedText":"שלום","nextStateId":"2"},{"id":"2","kind":"virtual_line","actor":"ב","expectedText":"שלום לך","actions":[{"type":"text_to_speech","voice":"noa","text":"שלום לך"}],"nextStateId":null}]}
+Use local text to speech by default. Only use ElevenLabs when the author requests it and supplies their own credentials separately. Never include a key in a project. For offline playback include the prepared audio and reference the assetId on speech actions and their translations.
+
+Cast each character consistently. Keep directions separate from spoken lines. Use a local voice for offline synthesis. An optional elevenVoiceId identifies a voice, never an API key.
+
+For ensemble rehearsal, put all requested human speakers in one script and reuse their actor names. The optional show-level cast array accepts entries such as {"actor":"Fox","elevenVoiceId":"pqHfZKP75CvOlQylNhV4","delivery":"low and alert"} or {"actor":"Pilot","captionColor":"#80E5FF"}. Package a prepared reading for each human line and set watchAudioAssetId on that cue. Use the translation media map for its dubbed recording. These readings play when watching the scene.
+References in the public Stagecue repository:
+For spoken story narration, use kind "virtual_line", role "announcer", and actor "Announcer". Supply the narration as prepared speech, recorded audio, or the soundtrack of the cue video. Announcer cues play automatically in each participant's script.
+
+Package reader and writer: https://github.com/scenemax3d/stagecue-developer-studio/blob/main/src/srs.ts
+Script and cue schema: https://github.com/scenemax3d/stagecue-developer-studio/blob/main/src/model.ts
+
+If you cannot access those references, use a local Stagecue checkout or ask me to attach an exported .srs as a format example. Create a separate adventure and preserve my existing rehearsals.
+
+For multiple rehearsal languages, keep one copy of the SceneMax scene and all shared media. Add translations to show.json using the translations field described in README.md and public/show.schema.json. Use the existing cue IDs for each language, include a translated expectedText for every cue, and supply speech entries in playback order for cues with multiple speech actions. Keep cues, triggers, animation events and sound effects in the base script.

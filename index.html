@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1b2727" />
+    <title>Stagecue Developer Studio</title>
+  </head>
+  <body style="margin: 0">
+    <div id="root"><div role="status" style="min-height:90vh;display:grid;place-content:center;gap:1rem;text-align:center;font:600 1.25rem system-ui"><label id="startup" for="startup-progress" dir="auto">Loading…</label><progress id="startup-progress" style="width:min(16rem,80vw);accent-color:#347262"></progress></div></div>
+    <script>
+      if (location.hash.startsWith("#play/")) {
+        const splash = document.getElementById("startup").parentElement;
+        splash.style.background = "radial-gradient(ellipse at 48% 22%,#204c59,#132c41 45%,#0b172c 85%)";
+        splash.style.minHeight = "100dvh";
+        splash.style.color = "#fff6dd";
+        document.getElementById("startup-progress").style.accentColor = "#ffdf86";
+      }
+      const launchLanguage = new URLSearchParams(location.search).get("lang");
+      const loadingLabels = {he:"טוען…", de:"Wird geladen…", es:"Cargando…"};
+      if (Object.hasOwn(loadingLabels, launchLanguage)) document.getElementById("startup").textContent = loadingLabels[launchLanguage];
+    </script>
+    <script src="/interface-default.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

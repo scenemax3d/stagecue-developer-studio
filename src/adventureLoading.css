@@ -1,0 +1,292 @@
+.adventure-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  box-shadow: 0 0 0 100vmax #0b172c;
+  overflow: auto;
+  display: flex;
+  padding: 3.5rem 1.4rem 1.65rem;
+  background: radial-gradient(
+    ellipse at 48% 22%,
+    #204c59 0%,
+    #132c41 45%,
+    #0b172c 85%
+  );
+  color: #fff6dd;
+  text-align: center;
+  isolation: isolate;
+  overscroll-behavior: contain;
+}
+.adventure-loading::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 27% 43%, #ffebb299 1px, transparent 1.6px) 0
+      0/163px 141px,
+    radial-gradient(circle at 62% 17%, #e1ffff66 1px, transparent 1.5px) 0
+      0/101px 117px,
+    radial-gradient(circle at 7% 84%, #f8d49780 1.3px, transparent 1.9px) 0
+      0/257px 229px;
+}
+.adventure-exit {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 10px;
+  color: #e7f5ff;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff12;
+}
+.adventure-content {
+  margin: auto;
+  width: min(100%, 31rem);
+}
+.adventure-content img {
+  width: 100%;
+  max-height: 32dvh;
+  object-fit: cover;
+  aspect-ratio: 2.05;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px #030c1b70;
+  outline: 1px solid #fff3;
+}
+.adventure-content h1 {
+  font:
+    600 clamp(1.55rem, 4.2vw, 2.25rem)/1.14 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  color: inherit;
+  margin: 1.15rem auto 1.6rem;
+  text-wrap: balance;
+}
+.adventure-track {
+  height: 7px;
+  border-radius: 10px;
+  background: #ffffff30;
+  margin: 0 6%;
+}
+.adventure-track > div {
+  position: relative;
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #ee9c5c, #ffdf86);
+  transition: width 0.35s ease-out;
+  color: #ffe699;
+}
+.adventure-track svg {
+  position: absolute;
+  inset-inline-end: -10px;
+  top: -7px;
+  filter: drop-shadow(0 0 7px #ffba45);
+  animation: star-pulse 1.5s ease-in-out infinite alternate;
+}
+.adventure-status {
+  color: #c7dfeb;
+  font-size: 0.97rem;
+  margin-top: 1.05rem;
+}
+.voice-stars {
+  margin: 1.45rem auto 0;
+  min-height: 8.6rem;
+}
+.voice-sky {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  align-items: end;
+  height: 46px;
+}
+.voice-sky svg {
+  width: 33px;
+  height: 33px;
+  color: #a3bccc;
+  stroke-width: 1.5;
+  transform: scale(calc(1 + var(--voice, 0) * 0.28));
+  transition:
+    color 0.2s,
+    fill 0.2s;
+}
+.voice-sky svg:nth-child(2) {
+  width: 42px;
+  height: 42px;
+  align-self: start;
+}
+.voice-sky .lit {
+  color: #ffdc77;
+  fill: currentColor;
+  filter: drop-shadow(0 0 8px #ffbe4d99);
+}
+.voice-stars p {
+  font-size: 1.06rem;
+  font-weight: 600;
+  margin: 0.75rem auto;
+  line-height: 1.35;
+}
+.voice-stars button {
+  background: #ffdc86;
+  color: #152539;
+  gap: 0.5rem;
+  font-weight: 700;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 32px;
+  border: 0;
+}
+@keyframes star-pulse {
+  to {
+    transform: scale(1.28) rotate(15deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adventure-track svg {
+    animation: none;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .adventure-loading {
+    padding: 1.4rem 3.75rem;
+  }
+  .adventure-content {
+    width: min(100%, 48rem);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+    align-items: center;
+  }
+  .adventure-content img {
+    grid-column: 1;
+    grid-row: 1/5;
+    max-height: 68dvh;
+    aspect-ratio: 1.36;
+  }
+  .adventure-content h1 {
+    margin: 0 auto 1rem;
+    font-size: 1.35rem;
+  }
+  .voice-stars {
+    margin-top: 0.65rem;
+    min-height: 0;
+  }
+  .voice-stars p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+}
+.voice-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+}
+.star-score {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffe296;
+  background: #122136;
+  border: 1px solid #ffdb8255;
+  border-radius: 2rem;
+  padding: 0.42rem 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.voice-stars[data-mode="live"] p {
+  min-height: 2.7em;
+  display: grid;
+  place-items: center;
+  margin: 0.4rem 0;
+}
+.star-praise {
+  display: inline-block;
+  color: #ffe296;
+}
+.voice-gauge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  color: #8fe7ce;
+}
+.voice-meter {
+  position: relative;
+  width: 75%;
+  height: 14px;
+  border-radius: 8px;
+  background: #ffffff21;
+  isolation: isolate;
+}
+.voice-target {
+  position: absolute;
+  inset-block: -3px;
+  border: 2px solid #ffdb84;
+  border-radius: 6px;
+  background: #ffdf863d;
+  box-shadow: 0 0 9px #ffdb845e;
+}
+.voice-fill {
+  position: absolute;
+  inset: 2px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #57bcba, #a7ffd4);
+  transform-origin: left;
+  transform: scaleX(var(--voice, 0));
+}
+.voice-stars small {
+  display: block;
+  margin: 0.5rem auto;
+  color: #c7dfeb;
+  font-size: 0.87rem;
+  min-height: 1.3em;
+}
+.voice-stars[data-mode="live"] .voice-sky svg:not(.lit) {
+  fill: rgb(169 243 255 / calc(var(--voice, 0) * 0.68));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .star-praise {
+    animation: star-pop 0.3s ease-out;
+  }
+  .voice-sky .lit {
+    animation: star-pop 0.35s ease-out;
+  }
+}
+@keyframes star-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  55% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@media (max-height: 610px) and (orientation: portrait) {
+  .adventure-content img {
+    max-height: 23dvh;
+  }
+  .adventure-content h1 {
+    font-size: 1.28rem;
+    margin: 0.7rem auto 1rem;
+  }
+  .voice-stars {
+    margin-top: 0.6rem;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .voice-stars[data-mode="live"] .voice-sky {
+    height: 31px;
+    gap: 0.5rem;
+  }
+  .voice-stars[data-mode="live"] .voice-sky svg {
+    width: 26px;
+    height: 26px;
+  }
+  .star-score {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.55rem;
+  }
+}

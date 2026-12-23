@@ -1,0 +1,139 @@
+#stage:has(#caption) {
+  height: clamp(205px, calc(100dvh - 150px), 720px);
+}
+main:has(#stage #caption) h1 {
+  display: none;
+}
+#stage #caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  max-height: 90%;
+  overflow: auto;
+  padding: 0.4em 0.85em;
+  border-radius: 0.35em;
+  background: rgb(0 0 0 / 35%);
+  color: white;
+  text-align: center;
+  text-shadow: 0 1px 3px black;
+}
+#stage #caption[data-your-turn="true"] {
+  color: white;
+}
+#stage #line {
+  font:
+    600 clamp(18px, 2.2vw, 34px)/1.24 Arial,
+    sans-serif;
+  color: inherit;
+  margin: 0;
+  text-wrap: pretty;
+}
+#stage #role {
+  font:
+    500 0.9rem/1.25 Arial,
+    sans-serif;
+  color: inherit;
+  margin: 0.25em 0 0;
+}
+.match-heard {
+  text-decoration: underline solid currentColor;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+}
+#line .stage-direction {display:block;margin-top:.25em;font-size:.72em;font-weight:400}
+@media (pointer:coarse), (hover:none) {
+  #line .stage-direction {display:none}
+}
+/* The embedded viewport is the available screen, including on short landscape phones. */
+body.playing main {
+  box-sizing:border-box; height:100vh; height:100dvh; min-height:0;
+  display:flex; flex-direction:column; gap:0; margin:auto;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body.playing main > :is(header,footer,#intro) {display:none}
+body.playing main #stage {
+  flex:1 1 0; width:100%; min-height:0; height:auto; max-height:none;
+  overflow:hidden; border-radius:0; position:relative;
+}
+body.playing main #stage:has(#caption) {background-image:none}
+body.playing main .actions, body.playing main #status { flex:none; margin:0; padding:.35rem .65rem }
+body.playing main #stage.illustrated-cue {
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+body.playing .actions { gap:.4rem; display:flex; flex-wrap:wrap; align-items:center }
+body.playing #status {min-height:1.8em; font:500 clamp(.82rem,2vw,.95rem)/1.25 system-ui;color:#fff}
+body.playing #caption {pointer-events:auto; overscroll-behavior:contain}
+body.playing .actions button {min-height:40px; padding:.38em .75em}
+@media (pointer:coarse), (max-height:480px) {
+  body.playing #stage iframe[style*="transform"] {position:absolute;left:50%;top:50%}
+  body.playing #stage #line {font-size:clamp(18px,3.4vw,26px);line-height:1.2}
+  body.playing #stage #caption {max-height:56%;max-width:98%;bottom:1%;padding:.28em .55em;background:#15100ed9}
+  body.playing #stage #role {font-size:.76rem}
+  body.playing #stage #line small {font-size:.76em}
+  body.playing #stage #line {text-wrap:pretty}
+}
+@media (pointer:coarse) and (orientation:portrait) {
+  body.playing #stage {background-position:50% 18%;background-size:100% auto}
+  body.playing #stage iframe[style*="transform"] {top:32%}
+}
+
+/* Keep the speaking prompt out of view until the local decoder is listening. */
+#stage.preparing-speech #caption {visibility:hidden}
+#stage.preparing-speech::after {
+  content:""; position:absolute; inset:0; z-index:2; background:rgb(5 13 15 / 56%);
+}
+#speech-notice:not([hidden]) {
+  position:absolute; z-index:3; left:50%; top:1rem; transform:translateX(-50%);
+  display:flex; align-items:center; justify-content:center; gap:.55rem;
+  box-sizing:border-box; width:max-content; max-width:94%;
+  padding:.5rem 1rem; border-radius:2rem; text-align:center;
+  color:#fff; background:#125441; border:1px solid #90e7bd;
+  box-shadow:0 4px 20px #0005; font:600 1.1rem/1.25 system-ui,sans-serif;
+  pointer-events:none;
+}
+#speech-notice::before {
+  content:""; width:.62rem; height:.62rem; border-radius:50%; background:#91f0bc;
+}
+#speech-notice span:empty {display:none}
+#stage.preparing-speech #speech-notice {
+  top:50%; transform:translate(-50%,-50%); flex-direction:column;
+  background:#102729; border:1px solid #ffda9199; border-radius:1rem;
+  padding:clamp(12px,3vh,28px) clamp(14px,3vw,36px);
+  max-width:min(92%,32rem); text-wrap:balance;
+}
+#stage.preparing-speech #speech-notice strong {
+  font-size:clamp(1.18rem,3vw,1.65rem); color:#ffdb96;
+}
+#speech-notice span {font:400 clamp(.94rem,2vw,1.1rem)/1.35 system-ui,sans-serif}
+#stage.preparing-speech #speech-notice::before {
+  width:1.5rem; height:1.5rem; background:none; border:3px solid #ffffff35;
+  border-top-color:#ffdb96; animation:speech-spin 1s linear infinite;
+}
+@keyframes speech-spin {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {
+  #stage.preparing-speech #speech-notice::before {animation:none}
+}
+@media (max-height:420px) {
+  #stage.preparing-speech #speech-notice {gap:.25rem; padding:.55rem 1rem}
+  #stage.preparing-speech #speech-notice::before {width:1rem;height:1rem}
+  #speech-notice:not([hidden]) {top:.25rem;font-size:.95rem;padding:.3rem .8rem}
+}
+body.playing #next:disabled {opacity:.45; cursor:wait}
+
+body.playing .actions #skip-intro {
+  background:transparent; color:#e7edeb; border:0; box-shadow:none;
+  text-shadow:none; font:400 13px system-ui; min-height:44px; padding:0 14px;
+}
+body.playing .actions #skip-intro:hover {background:#ffffff12}
+body.playing #skip-intro:disabled {visibility:hidden}
+body:not(.playing) #stage iframe {pointer-events:none}
+@media (orientation:landscape) and (max-height:500px) {
+  body.playing .adventure-content img {display:none}
+  body.playing .adventure-loading {padding:1rem}
+}

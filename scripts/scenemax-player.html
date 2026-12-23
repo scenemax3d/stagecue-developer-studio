@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>SceneMax rehearsal player</title>
+<style>
+*{box-sizing:border-box}
+html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#171816;color:#fff;font:18px system-ui}
+#game{display:block}
+/* The renderer sets inline minimums that can exceed the mobile render budget. */
+#game{min-width:0!important;min-height:0!important}
+#loading{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:radial-gradient(ellipse at 50% 35%,#47524b,#192021 77%);isolation:isolate}
+#still,#loading::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#still{object-fit:cover}
+#loading::after{content:"";background:linear-gradient(transparent 50%,rgba(13,17,17,.48) 73%,#101515 100%)}
+#details{width:76%;max-width:580px;margin-bottom:4%;text-align:center}
+#progress{display:block;width:100%;height:clamp(3px,.7vw,5px);border:0;border-radius:8px;overflow:hidden;background:#ffffff47;color:#ffd186;accent-color:#ffd186}
+#progress::-webkit-progress-bar{background:#ffffff47;border-radius:8px}
+#progress::-webkit-progress-value{background:#ffd186;border-radius:8px}
+#progress::-moz-progress-bar{background:#ffd186;border-radius:8px}
+#status{font-size:clamp(8px,2vw,14px);line-height:1.4;margin-top:1%;color:#e0dfd9;text-shadow:0 1px 3px #000}
+#error{color:#ffc8ae;font-size:clamp(10px,2vw,16px);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="loading">
+  <img id="still" alt="" hidden>
+  <div id="details">
+    <progress id="progress" aria-label="Loading scene" value="1" max="100"></progress>
+    <div id="status" data-label="Loading scene">Preparing graphics&hellip;</div>
+    <div id="error" role="alert"></div>
+  </div>
+</div>
+<div id="effect-status" hidden></div><script type="module">
+const still = document.getElementById("still");
+const stillPath = new URLSearchParams(location.search).get("still");
+still.onload = () => { still.hidden = false; };
+if (stillPath && new URL(stillPath, location.href).origin === location.origin) still.src = stillPath;
+const report = (status) => parent.postMessage({ type: "stagecue-player", status }, location.origin);
+// The SMX scene emits this broadcast after its handlers are installed and the room is ready.
+// Observe the outgoing SceneMax packet in this iframe only, then restore the transport.
+// Both the WASM mixer and the effects bridge use Web Audio in this iframe.
+const gains = new Set();
+function rehearsalLevel() {
+  const level = Number(localStorage.getItem("stagecue.volume") ?? 1);
+  return localStorage.getItem("stagecue.muted") === "true" ? 0 :
+    Number.isFinite(level) ? Math.max(0, Math.min(1, level)) : 1;
+}
+if (new URLSearchParams(location.search).has("mobile-volume") && window.AudioContext) {
+  window.AudioContext = class extends AudioContext {
+    constructor(...args) {
+      super(...args);
+      const output = this.createGain();
+      output.gain.value = rehearsalLevel();
+      output.connect(this.destination);
+      Object.defineProperty(this, "destination", {value: output});
+      gains.add(output);
+      this.addEventListener("statechange", () => { if (this.state === "closed") gains.delete(output); });
+    }
+  };
+}
+window.addEventListener("storage", () => {
+  for (const output of gains) output.gain.value = rehearsalLevel();
+});
+function monitorFrames() {
+  if (!matchMedia("(pointer: coarse)").matches) return;
+  let start, frames = 0;
+  function sample(now) {
+    if (!start || document.hidden || now - start > 6500) { start = now; frames = 0; }
+    frames++;
+    if (now - start >= 3500) {
+      parent.postMessage({type:"stagecue-player", status:"frame-rate", fps:1000 * frames / (now-start)}, location.origin);
+      start = now; frames = 0;
+    }
+    requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+}
+function sceneReady() {
+  // Solo startup returns before the renderer has sized its drawing buffer.
+  // The parent uses this measurement to calibrate the full-HD viewport.
+  const canvas = document.getElementById("game");
+  if (!canvas.width || !canvas.height || (canvas.width === 300 && canvas.height === 150)) {
+    if (!document.getElementById("error").textContent) requestAnimationFrame(sceneReady);
+    return;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.getElementById("loading").hidden = true;
+    still.onload = null;
+    still.removeAttribute("src");
+    still.remove();
+    report("ready");
+  }));
+  monitorFrames();
+}
+window.addEventListener("stagecue-solo-ready", sceneReady, {once:true});
+const send = WebSocket.prototype.send;
+WebSocket.prototype.send = function(data) {
+  const result = send.call(this, data);
+  const bytes = ArrayBuffer.isView(data) ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+    : data instanceof ArrayBuffer ? new Uint8Array(data) : null;
+  if (bytes && bytes[5] === 24 && new TextDecoder().decode(bytes.subarray(10)) === "studio_player_ready") {
+    WebSocket.prototype.send = send;
+    // Give the engine a presentation frame before replacing its loading screen.
+    sceneReady();
+  }
+  return result;
+};
+// Browsers defer undelivered resize notifications until the next frame.
+// Keep these native layout notices out of the imported game's fatal-error handler.
+window.addEventListener("error", event => {
+  if (event instanceof ErrorEvent &&
+      (event.message === "ResizeObserver loop completed with undelivered notifications." ||
+       event.message === "ResizeObserver loop limit exceeded")) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+}, { capture: true });
+const error = document.getElementById("error");
+new MutationObserver(() => { if (error.textContent) report("error"); }).observe(error,{childList:true,subtree:true});
+try { await import("./external-player.mjs?v=" + encodeURIComponent(new URLSearchParams(location.search).get("v") || "")); }
+catch (cause) { document.getElementById("loading").hidden=false; error.textContent = String(cause); }
+</script></html>

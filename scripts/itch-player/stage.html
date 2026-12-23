@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><style>
+    * {
+      margin: 0;
+    }
+    html,
+    body,
+    canvas {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #182423;
+      display: block;
+    }
+    /* Fit the entire canvas even below SceneMax's inline minimum dimensions. */
+    #game { min-width: 0 !important; min-height: 0 !important; }
+    </style
+  ><canvas id="game"></canvas>
+  <script type="module">
+    const offline = window.stagecueFile;
+    const target = offline ? "*" : location.origin;
+    const readAsset = path => offline ? offline.read(path) : fetch(path);
+    try {
+      const {indexTakes, resolveTake} = await import("./speech-takes.js");
+      const mobile = /Android/i.test(navigator.userAgent);
+      const engine = await import(mobile ? "./engine/android-runtime.js" : "./engine/runtime.js");
+      const {default:init, mount_file, start_game, run_partial_code, speech_take} = engine;
+      const stage = await (await readAsset("stage.json")).json();
+      const takes = indexTakes(Object.entries(stage.handlers).map(([name,code]) =>
+        'network.on ("'+name+'", msg) = do\n'+code+'\nend do').join('\n'));
+      let pending = null,
+        ready = false;
+      function apply() {
+        if (ready && Object.hasOwn(stage.handlers, pending))
+          run_partial_code(stage.handlers[pending]);
+      }
+      window.addEventListener("message", (e) => {
+        if ((offline || e.origin === location.origin) && e.source === parent) {
+          if (e.data?.type === "prepare-shot" && ready && Object.hasOwn(stage.handlers, e.data.event)) {
+            const event = e.data.event;
+            try {
+              pending = event;
+              apply();
+              // Allow a SceneMax render between applying the camera and revealing the iframe.
+              requestAnimationFrame(() => requestAnimationFrame(() =>
+                parent.postMessage({type:"shot-ready", event}, target)));
+            } catch (error) {
+              console.error(error);
+              parent.postMessage("stage-unavailable", target);
+            }
+            return;
+          }
+          if (e.data?.type === "speech") {
+            if (ready && typeof speech_take === "function") {
+              const clips = resolveTake(takes,pending,e.data.take,"");
+              if (clips) speech_take(...clips, e.data.cursor);
+            }
+            return;
+          }
+          if (typeof e.data !== "string" || !Object.hasOwn(stage.handlers,e.data)) return;
+          if (ready && typeof speech_take === "function") speech_take("", "", "", -1);
+          pending = e.data;
+          apply();
+        }
+      });
+      if (window.DecompressionStream) {
+        const packed = await readAsset("./engine/runtime-gzip.bin");
+        if (!packed.ok) throw Error("Cannot load SceneMax");
+        // itch.io may decode gzip during ingestion or HTTP delivery.
+        const reader = packed.body.getReader();
+        const first = await reader.read();
+        if (!first.value?.length) throw Error("Empty SceneMax engine");
+        const total = Number(packed.headers.get("content-length"));
+        let lastProgress = 0, loaded = first.value.length;
+        const body = new ReadableStream({
+          start(controller) { controller.enqueue(first.value); },
+          async pull(controller) {
+            const chunk = await reader.read();
+            loaded += chunk.value?.length || 0;
+            if (performance.now() - lastProgress > 500) {
+              lastProgress = performance.now();
+              parent.postMessage({type:"stage-progress", fraction:total ? Math.min(1,loaded/total) : 0}, target);
+            }
+            if (chunk.done) controller.close();
+            else controller.enqueue(chunk.value);
+          },
+          cancel(reason) { return reader.cancel(reason); },
+        });
+        const wasm = first.value[0] === 0x1f
+          ? body.pipeThrough(new DecompressionStream("gzip"))
+          : body;
+        await init({module_or_path:new Response(wasm,{headers:{"Content-Type":"application/wasm"}})});
+      } else await init();
+      parent.postMessage('engine-loaded', target);
+      await Promise.all(
+        stage.files.map(async (p) =>
+          mount_file(p, new Uint8Array(await (await readAsset(p)).arrayBuffer())),
+        ),
+      );
+      start_game(stage.entry, "");
+      ready = true;
+      parent.postMessage("stage-ready", target);
+      apply();
+    } catch (e) {
+      parent.postMessage("stage-unavailable", target);
+      console.error(e);
+    }
+  </script>
+</html>

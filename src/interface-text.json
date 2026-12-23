@@ -1,0 +1,1872 @@
+{
+  "How many stars can your voice light up?": ["כמה כוכבים אפשר להדליק בקול שלך?", "Wie viele Sterne bringst du mit deiner Stimme zum Leuchten?", "¿Cuántas estrellas puedes encender con tu voz?"],
+  "Great start!": ["התחלה מעולה!", "Toller Start!", "¡Buen comienzo!"],
+  "Use a big voice like a lion!": ["שאִגו בקול כמו אריה!", "Brüll wie ein Löwe!", "¡Ruge como un león!"],
+  "What a roar!": ["איזו שאגה!", "Was für ein Brüllen!", "¡Menudo rugido!"],
+  "Whisper a secret to the moon.": ["לחשו סוד לירח.", "Flüstere dem Mond ein Geheimnis zu.", "Susúrrale un secreto a la luna."],
+  "Lovely whisper!": ["איזו לחישה עדינה!", "Schön geflüstert!", "¡Qué bonito susurro!"],
+  "Hold a long “oooh” like a ghost.": ["השמיעו ״אוווו״ ארוך כמו רוח רפאים.", "Mach ein langes „Huuu“ wie ein Gespenst.", "Haz un «uuu» largo como un fantasma."],
+  "Great breath!": ["איזו נשימה ארוכה!", "Toller Atem!", "¡Qué buen aliento!"],
+  "Say “hey” twice with a pause.": ["אמרו ״היי״ פעמיים עם הפסקה באמצע.", "Sag zweimal „Hey“ mit einer Pause.", "Di «hola» dos veces con una pausa."],
+  "Perfect rhythm!": ["קצב מושלם!", "Perfekter Rhythmus!", "¡Ritmo perfecto!"],
+  "Give a tiny mouse a quiet voice.": ["דברו בשקט כמו עכברון.", "Sprich leise wie eine kleine Maus.", "Habla bajito como un ratoncito."],
+  "So gentle!": ["איזה קול עדין!", "So sanft!", "¡Qué voz tan suave!"],
+  "Pause for a moment.": ["עצרו לרגע.", "Mach kurz Pause.", "Haz una pausa."],
+  "A little softer…": ["קצת יותר בשקט…", "Etwas leiser…", "Un poco más bajo…"],
+  "A little louder…": ["קצת יותר בקול…", "Etwas lauter…", "Un poco más alto…"],
+  "{n} points": ["{n} נקודות", "{n} Punkte", "{n} puntos"],
+  "Voice volume": ["עוצמת הקול", "Lautstärke", "Volumen de voz"],
+  "Star earned!": ["זכיתם בכוכב!", "Stern verdient!", "¡Ganaste una estrella!"],
+  "Aim for the glowing zone.": ["נסו להגיע לאזור הזוהר.", "Ziele auf den leuchtenden Bereich.", "Apunta a la zona brillante."],
+  "Try the mic": ["בדיקת מיקרופון", "Mikro testen", "Probar el micrófono"],
+  "Say hello to the stars!": ["אמרו שלום לכוכבים!", "Sag den Sternen Hallo!", "¡Saluda a las estrellas!"],
+  "You can try the mic again when the adventure starts.": ["אפשר לנסות שוב כשההרפתקה תתחיל.", "Wenn das Abenteuer beginnt, kannst du das Mikro erneut testen.", "Puedes volver a probar el micrófono cuando empiece la aventura."],
+  "Reconnecting…": ["מתחברים מחדש…", "Verbindung wird wiederhergestellt…", "Reconectando…"],
+  "Downloading speech model": ["מוריד מודל לזיהוי דיבור", "Sprachmodell wird heruntergeladen", "Descargando modelo de voz"],
+  "Loading video": ["סרטון בזמן טעינה", "Video beim Laden", "Vídeo de carga"],
+  "Tap for sound": ["הקישו להפעלת קול", "Ton einschalten", "Activar sonido"],
+  "Skip Video": ["דילוג על הסרטון", "Video überspringen", "Omitir vídeo"],
+  "Free preview · Your first two spoken turns": ["התנסות חינם · שני תורי הדיבור הראשונים שלכם", "Kostenlose Vorschau · Deine ersten zwei Sprecheinsätze", "Prueba gratuita · Tus dos primeros turnos de palabra"],
+  "Ready for the next cue?": ["מוכנים לשורה הבאה?", "Bereit für deinen nächsten Einsatz?", "¿Listo para tu próxima entrada?"],
+  "Unlock the StageCue collection to finish this adventure and play the others in the collection.": ["רכשו את אוסף StageCue כדי להשלים את ההרפתקה ולשחק גם בשאר הרפתקאות האוסף.", "Mit der StageCue-Sammlung kannst du dieses Abenteuer zu Ende spielen und die anderen entdecken.", "Desbloquea la colección StageCue para terminar esta aventura y jugar las demás."],
+  "Unlock this adventure to play the rest of the scene.": ["רכשו את ההרפתקה כדי להמשיך לשחק עד סוף הסצנה.", "Schalte dieses Abenteuer frei, um die Szene zu Ende zu spielen.", "Desbloquea esta aventura para jugar el resto de la escena."],
+  "Get the collection": ["לרכישת האוסף", "Sammlung kaufen", "Comprar la colección"],
+  "Buy this scene": ["לרכישת ההרפתקה", "Szene kaufen", "Comprar esta escena"],
+  "Already purchased? Continue playing": ["כבר רכשתם? המשיכו לשחק", "Schon gekauft? Weiterspielen", "¿Ya la compraste? Sigue jugando"],
+  "Microphone disconnected. Choose a microphone in General settings, then retry this cue.": ["המיקרופון נותק. בחרו מיקרופון בהגדרות הכלליות ונסו שוב את הקיו הזה.", "Mikrofon getrennt. Wähle in den allgemeinen Einstellungen ein Mikrofon und wiederhole diesen Einsatz.", "Se desconectó el micrófono. Elige uno en los ajustes generales y vuelve a intentar esta entrada."],
+  "Show available microphones": ["הצגת מיקרופונים זמינים", "Verfügbare Mikrofone anzeigen", "Mostrar micrófonos disponibles"],
+  "Saved microphone unavailable": ["המיקרופון השמור אינו זמין", "Gespeichertes Mikrofon nicht verfügbar", "Micrófono guardado no disponible"],
+  "Stagecue uses this input when you start rehearsal or retry a cue. Browser speech recognition uses the browser’s microphone.": ["Stagecue משתמשת בקלט הזה בתחילת חזרה או בניסיון חוזר של קיו. זיהוי הדיבור של הדפדפן משתמש במיקרופון של הדפדפן.", "Stagecue verwendet diesen Eingang beim Probenstart oder beim Wiederholen eines Einsatzes. Die Spracherkennung des Browsers verwendet dessen Mikrofon.", "Stagecue usa esta entrada al iniciar el ensayo o reintentar una entrada. El reconocimiento de voz del navegador usa el micrófono del navegador."],
+  "Community gallery listing": ["פרטי ההרפתקה לגלריית הקהילה", "Eintrag für die Community-Galerie", "Ficha para la galería de la comunidad"],
+  "Gallery title": ["כותרת בגלריה", "Titel in der Galerie", "Título en la galería"],
+  "What will players do?": ["מה יעשו השחקנים?", "Was werden die Spieler tun?", "¿Qué harán los jugadores?"],
+  "Watch mode": ["מצב צפייה", "Zuschauermodus", "Modo espectador"],
+  "Playback mode": ["מצב הפעלה", "Wiedergabemodus", "Modo de reproducción"],
+  "Rehearse": ["חזרה", "Proben", "Ensayar"],
+  "Watch scene": ["צפייה בסצנה", "Szene ansehen", "Ver escena"],
+  "Actor settings": ["הגדרות הדמות", "Figureneinstellungen", "Ajustes del personaje"],
+  "Caption color": ["צבע הכתוביות", "Untertitelfarbe", "Color de subtítulos"],
+  "Watch-mode recording": ["הקלטה למצב צפייה", "Aufnahme für den Zuschauermodus", "Grabación para el modo de reproducción"],
+  "Could not send a sign-in code": ["שליחת קוד הכניסה נכשלה", "Anmeldecode konnte nicht gesendet werden", "No se pudo enviar el código de acceso"],
+  "Send sign-in code": ["שליחת קוד כניסה", "Anmeldecode senden", "Enviar código de acceso"],
+  "Request another code": ["בקשת קוד נוסף", "Neuen Code anfordern", "Solicitar otro código"],
+  "Purchase email": ["כתובת הדוא״ל ששימשה לרכישה", "E-Mail-Adresse des Kaufs", "Correo de la compra"],
+  "Eight-digit email code": ["קוד בן שמונה ספרות מהדוא״ל", "Achtstelliger E-Mail-Code", "Código de ocho dígitos del correo"],
+  "This device needs WebGPU or WebGL 2 to play this adventure.": ["כדי להפעיל את ההרפתקה במכשיר הזה נדרשת תמיכה ב-WebGPU או ב-WebGL 2.","Dieses Gerät benötigt WebGPU oder WebGL 2, um dieses Abenteuer abzuspielen.","Este dispositivo necesita WebGPU o WebGL 2 para reproducir esta aventura."],
+  "Microphone reconnection timed out.": ["החיבור מחדש למיקרופון ארך זמן רב מדי.","Die Zeit für die erneute Mikrofonverbindung ist abgelaufen.","Se agotó el tiempo para reconectar el micrófono."],
+  "Tap Retry to allow playback for this cue.": ["כדי לאפשר את הניגון, לחצו על ניסיון חוזר ברפליקה הזו.","Tippe auf Erneut versuchen, um diesen Einsatz abzuspielen.","Pulsa Reintentar para permitir la reproducción de esta intervención."],
+  "Retry this cue": ["ניסיון חוזר ברפליקה הזו","Diesen Einsatz erneut versuchen","Reintentar esta intervención"],
+  "Reconnecting at this cue…": ["מתחברים מחדש ברפליקה הזו…","Verbindung an diesem Einsatz wird wiederhergestellt…","Reconectando en esta intervención…"],
+  "Speech recognition disconnected.": ["החיבור לזיהוי הדיבור נותק.","Die Verbindung zur Spracherkennung wurde getrennt.","Se perdió la conexión con el reconocimiento de voz."],
+  "Speech recognition did not answer the submitted line.": ["לא התקבלה תשובה מזיהוי הדיבור עבור הרפליקה שנשלחה.","Die Spracherkennung hat auf den eingesendeten Satz nicht geantwortet.","El reconocimiento de voz no respondió a la frase enviada."],
+  "The connection is too slow to send microphone audio.": ["החיבור איטי מדי לשליחת השמע מהמיקרופון.","Die Verbindung ist zu langsam, um den Mikrofonton zu senden.","La conexión es demasiado lenta para enviar el audio del micrófono."],
+  "Unmute rehearsal": ["ביטול השתקה","Ton einschalten","Activar sonido"],
+  "Mute rehearsal": ["השתקת החזרה","Probe stummschalten","Silenciar ensayo"],
+  "Rehearsal volume": ["עוצמת החזרה","Probenlautstärke","Volumen del ensayo"],
+  "Scene entry event": ["אירוע בכניסה לרפליקה","Ereignis beim Einsatz","Evento al iniciar la intervención"],
+  "Apply cue changes": ["החלת שינויי הרפליקות","Änderungen übernehmen","Aplicar cambios"],
+  "Start delay (seconds)": ["השהיית התחלה (שניות)","Startverzögerung (Sekunden)","Retardo inicial (segundos)"],
+  "Opening adventure…": ["פותחים את ההרפתקה…", "Abenteuer wird geöffnet…", "Abriendo la aventura…"],
+  "Downloading adventure…": ["מורידים את ההרפתקה…", "Abenteuer wird heruntergeladen…", "Descargando la aventura…"],
+  "Preparing adventure...": ["מכינים את ההרפתקה...", "Abenteuer wird vorbereitet...", "Preparando la aventura..."],
+  "Preparing rehearsal…": ["מכינים את החזרה…", "Probe wird vorbereitet…", "Preparando el ensayo…"],
+  "Announcer": ["קריין", "Erzähler", "Narrador"],
+  "Stagecue speech recognition": [
+    "זיהוי דיבור של Stagecue",
+    "Stagecue-Spracherkennung",
+    "Reconocimiento de voz de Stagecue"
+  ],
+  "Get the desktop app": [
+    "לרכישת גרסת המחשב",
+    "Desktop-App kaufen",
+    "Comprar la aplicación de escritorio"
+  ],
+  "Stagecue sends your spoken lines to Abartza for recognition.": [
+    "Stagecue שולחת את הדיבור לשרת של Abartza לצורך זיהוי.",
+    "Stagecue sendet deine gesprochenen Zeilen zur Erkennung an Abartza.",
+    "Stagecue envía tus frases a Abartza para reconocerlas."
+  ],
+  "Choose an adventure and allow microphone access when you start rehearsal. Stagecue processes your spoken lines on Abartza’s server.": [
+    "בחרו הרפתקה ואשרו גישה למיקרופון בתחילת החזרה. הדיבור מעובד בשרת של Abartza.",
+    "Wähle ein Abenteuer und erlaube beim Probenstart den Mikrofonzugriff. Abartza verarbeitet deine gesprochenen Zeilen auf dem Server.",
+    "Elige una aventura y permite el acceso al micrófono al empezar el ensayo. Abartza procesa tus frases en su servidor."
+  ],
+  "Local speech recognition": [
+    "זיהוי דיבור מקומי",
+    "Lokale Spracherkennung",
+    "Reconocimiento de voz local"
+  ],
+  "Speech recognition uses the adventure language and runs on this computer.": [
+    "זיהוי הדיבור מתבצע במחשב הזה בשפת ההרפתקה.",
+    "Die Spracherkennung läuft auf diesem Computer in der Sprache des Abenteuers.",
+    "La voz se reconoce en este equipo en el idioma de la aventura."
+  ],
+  "Simulated utterance": [
+    "משפט מדומה",
+    "Simulierter Text",
+    "Frase simulada"
+  ],
+  "Transcribing…": [
+    "מתמלל…",
+    "Wird transkribiert…",
+    "Transcribiendo…"
+  ],
+  "No speech recognized. Try again.": [
+    "לא זוהה דיבור. נסו שוב.",
+    "Keine Sprache erkannt. Bitte erneut versuchen.",
+    "No se ha reconocido voz. Inténtalo de nuevo."
+  ],
+  "Transcription timed out. Try again.": [
+    "תם הזמן לתמלול. נסו שוב.",
+    "Zeitüberschreitung bei der Transkription. Bitte erneut versuchen.",
+    "Se agotó el tiempo de transcripción. Inténtalo de nuevo."
+  ],
+  "Browser speech recognition is unavailable. Choose Local speech recognition or Simulator.": [
+    "זיהוי דיבור בדפדפן אינו זמין. בחרו ב-זיהוי דיבור מקומי או בסימולטור.",
+    "Die Spracherkennung des Browsers ist nicht verfügbar. Bitte lokale Spracherkennung oder den Simulator auswählen.",
+    "El reconocimiento de voz del navegador no está disponible. Elige Reconocimiento de voz local o el simulador."
+  ],
+  "Studio voice for adventure language": ["קול הסטודיו בשפת ההרפתקה", "Studiostimme für die Abenteuersprache", "Voz del estudio para el idioma de la aventura"],
+  "Asaf (performed by Omer)": ["אסף (בביצוע עומר)", "Asaf (gesprochen von Omer)", "Asaf (interpretado por Omer)"],
+  "Windows voice for adventure language": [
+    "קול Windows בשפת ההרפתקה",
+    "Windows-Stimme für die Abenteuersprache",
+    "Voz de Windows para el idioma de la aventura"
+  ],
+  "Your line": ["השורה שלך", "Dein Text", "Tu línea"],
+  "Continue from “{words}”": ["אפשר להמשיך מהמילים ״{words}״", "Weiter ab „{words}“", "Continúa desde «{words}»"],
+  "Continue to next cue": ["המשך לרפליקה הבאה", "Weiter zum nächsten Einsatz", "Continuar a la siguiente intervención"],
+  "Your turn to speak": ["הגיע תורך לדבר", "Du bist dran", "Tu turno de hablar"],
+  "Retry": ["ניסיון חוזר", "Erneut versuchen", "Reintentar"],
+  "Opening adventure library…": ["ספריית ההרפתקאות נפתחת…", "Abenteuerbibliothek wird geöffnet…", "Abriendo la biblioteca de aventuras…"],
+  "Could not open the adventure library.": ["לא ניתן לפתוח את ספריית ההרפתקאות.", "Die Abenteuerbibliothek konnte nicht geöffnet werden.", "No se pudo abrir la biblioteca de aventuras."],
+  "Reach 70% coverage. Misheard words between exact matches earn half credit. A misheard ending counts when recognition finishes.": ["נדרש כיסוי של 70%. מילים ששובשו בין שתי מילים שזוהו במדויק מקבלות חצי ניקוד. מילה אחרונה ששובשה נספרת בסיום הזיהוי.", "70 % Abdeckung erforderlich. Falsch erkannte Wörter zwischen zwei Treffern zählen halb. Ein falsch erkanntes Schlusswort zählt nach Abschluss der Erkennung.", "Se requiere un 70 % de cobertura. Las palabras mal reconocidas entre dos aciertos cuentan la mitad. La última palabra mal reconocida cuenta al finalizar el reconocimiento."],
+  "Created": ["נוצרה", "Erstellt", "Creada"],
+  "Imported": ["יובאה", "Importiert", "Importada"],
+  "Date added unavailable": ["מועד ההוספה אינו זמין", "Hinzugefügt am: unbekannt", "Fecha de incorporación desconocida"],
+  "Manage adventure": ["ניהול הרפתקה", "Abenteuer verwalten", "Administrar aventura"],
+  "Removed adventures": ["הרפתקאות שהוסרו", "Entfernte Abenteuer", "Aventuras retiradas"],
+  "Restore to library": ["שחזור לספרייה", "In Bibliothek wiederherstellen", "Restaurar en la biblioteca"],
+  "Remove from library": ["הסרה מהספרייה", "Aus Bibliothek entfernen", "Retirar de la biblioteca"],
+  "Delete from this computer…": ["מחיקה מהמחשב…", "Von diesem Computer löschen…", "Eliminar de este equipo…"],
+  "Delete permanently": ["מחיקה לצמיתות", "Endgültig löschen", "Eliminar permanentemente"],
+  "Removed adventures stay on this computer and can be restored to the library.": ["הרפתקאות שהוסרו נשמרות במחשב ואפשר להחזיר אותן לספרייה.", "Entfernte Abenteuer bleiben auf diesem Computer und können wiederhergestellt werden.", "Las aventuras retiradas se conservan en este equipo y se pueden restaurar."],
+  "Permanently delete this adventure’s scripts and local media? Shared resources and exported .srs files are kept.": ["למחוק לצמיתות את התסריטים וקובצי המדיה המקומיים של ההרפתקה? משאבים משותפים וקובצי ‎.srs שיוצאו יישמרו.", "Skripte und lokale Medien dieses Abenteuers endgültig löschen? Gemeinsam genutzte Ressourcen und exportierte .srs-Dateien bleiben erhalten.", "¿Eliminar definitivamente los guiones y los archivos multimedia locales de esta aventura? Se conservan los recursos compartidos y los archivos .srs exportados."],
+  "Home": ["בית", "Startseite", "Inicio"],
+  "Rehearsal details": ["פרטי החזרה", "Probendetails", "Detalles del ensayo"],
+  "Adventure library": ["ספריית ההרפתקאות", "Abenteuerbibliothek", "Biblioteca de aventuras"],
+  "Available adventures": ["הרפתקאות זמינות", "Verfügbare Abenteuer", "Aventuras disponibles"],
+  "Image duration (seconds)": ["משך הצגת התמונה (בשניות)", "Bilddauer (Sekunden)", "Duración de la imagen (segundos)"],
+  "0 keeps the image visible until replaced.": ["ב־0 התמונה נשארת עד שתוחלף.", "Bei 0 bleibt das Bild sichtbar, bis es ersetzt wird.", "Con 0, la imagen permanece hasta que se sustituye."],
+  "The next action starts when this timer ends.": ["הפעולה הבאה תתחיל בתום הזמן הזה.", "Die nächste Aktion beginnt nach Ablauf dieser Zeit.", "La siguiente acción comienza cuando termina este tiempo."],
+  "Preparing on-device speech recognition…": ["מכינים זיהוי דיבור במכשיר…", "Spracherkennung auf dem Gerät wird vorbereitet…", "Preparando el reconocimiento de voz en el dispositivo…"],
+  "Preparing speech recognition…": ["מכינים את זיהוי הדיבור…", "Spracherkennung wird vorbereitet…", "Preparando el reconocimiento de voz…"],
+  "Preparing speech": ["הכנת הדיבור", "Sprachausgabe wird vorbereitet", "Preparando voz"],
+  "Media delay": ["השהיה לפני הפעלה", "Medienverzögerung", "Espera antes de reproducir"],
+  "Timed wait": ["המתנה", "Wartezeit", "Espera programada"],
+  "Image display": ["הצגת תמונה", "Bildanzeige", "Imagen en pantalla"],
+  "Video playback": ["ניגון וידאו", "Videowiedergabe", "Reproducción de vídeo"],
+  "Audio playback": ["ניגון שמע", "Audiowiedergabe", "Reproducción de audio"],
+  "{n} s remaining": ["נותרו {n} שניות", "Noch {n} s", "Quedan {n} s"],
+  "Audio output": ["פלט שמע", "Audioausgabe", "Salida de audio"],
+  "Test sound": ["בדיקת צליל", "Testton abspielen", "Probar sonido"],
+  "Previously selected output": ["הפלט שנבחר בעבר", "Zuvor gewählter Ausgang", "Salida seleccionada anteriormente"],
+  "Show available speakers": ["הצגת הרמקולים הזמינים", "Verfügbare Lautsprecher anzeigen", "Mostrar altavoces disponibles"],
+  "Allow microphone access to list additional speakers.": ["כדי להציג רמקולים נוספים יש לאפשר גישה למיקרופון.", "Für weitere Lautsprecher den Mikrofonzugriff erlauben.", "Permite el acceso al micrófono para ver más altavoces."],
+  "Playing test sound\u2026": ["צליל הבדיקה מתנגן…", "Testton wird abgespielt…", "Reproduciendo sonido de prueba…"],
+  "Test sound finished.": ["בדיקת הצליל הסתיימה.", "Testton beendet.", "Prueba de sonido finalizada."],
+  "Could not select this output.": ["לא ניתן לבחור בפלט הזה.", "Dieser Ausgang konnte nicht ausgewählt werden.", "No se pudo seleccionar esta salida."],
+  "Audio outputs are unavailable.": ["התקני הפלט אינם זמינים.", "Audioausgänge sind nicht verfügbar.", "Las salidas de audio no están disponibles."],
+  "Could not play the test sound. Choose another output.": ["לא ניתן לנגן את צליל הבדיקה. בחרו פלט אחר.", "Testton konnte nicht abgespielt werden. Bitte anderen Ausgang wählen.", "No se pudo reproducir el sonido. Elige otra salida."],
+  "Script and roles": ["מחזה ותפקידים", "Skript und Rollen", "Guion y papeles"],
+  "Artwork and sound": ["תמונות וצליל", "Bilder und Ton", "Imágenes y sonido"],
+  "Delivery": ["מסירת הקובץ", "Ausgabe", "Entrega"],
+  "Your adventure prompt": ["ההנחיה ליצירת ההרפתקה", "Ihre Abenteueranweisung", "Instrucciones para tu aventura"],
+  "Word or PDF filename or local path": ["שם קובץ Word או PDF או נתיב מקומי", "Word- oder PDF-Dateiname oder lokaler Pfad", "Nombre o ruta local del archivo Word o PDF"],
+  "Attach the script to your agent": ["צרפו את המחזה לשיחה עם הסוכן", "Skript beim KI-Agenten anhängen", "Adjunta el guion a tu agente"],
+  "Use the document title": ["לפי כותרת המסמך", "Dokumenttitel verwenden", "Usar el título del documento"],
+  "Detect from the script": ["זיהוי מתוך המחזה", "Aus dem Skript erkennen", "Detectar a partir del guion"],
+  "Practice roles": ["תפקידים לתרגול", "Übungsrollen", "Papeles para practicar"],
+  "All lead roles": ["כל התפקידים הראשיים", "Alle Hauptrollen", "Todos los papeles principales"],
+  "Voice assignments": ["התאמת קולות לדמויות", "Stimmenzuordnung", "Voces por personaje"],
+  "Choose automatically": ["בחירה אוטומטית", "Automatisch auswählen", "Elegir automáticamente"],
+  "Images": ["תמונות", "Bilder", "Imágenes"],
+  "No images": ["ללא תמונות", "Keine Bilder", "Sin imágenes"],
+  "Use supplied images": ["שימוש בתמונות המצורפות", "Mitgelieferte Bilder verwenden", "Usar las imágenes adjuntas"],
+  "Generate fitting images": ["יצירת תמונות מתאימות", "Passende Bilder generieren", "Generar imágenes para el guion"],
+  "Use supplied images and generate missing ones": ["שימוש בתמונות המצורפות ויצירת תמונות חסרות", "Mitgelieferte Bilder verwenden und fehlende generieren", "Usar las imágenes adjuntas y generar las que falten"],
+  "Art direction and moments to illustrate": ["סגנון חזותי ורגעים להמחשה", "Bildstil und zu illustrierende Momente", "Estilo visual y momentos que ilustrar"],
+  "Sounds, SceneMax events or cue timing": ["צלילים, אירועי SceneMax או תזמון פעולות", "Klänge, SceneMax-Ereignisse oder Einsatzzeiten", "Sonidos, eventos de SceneMax o momentos de entrada"],
+  "Output folder or filename": ["תיקיית יעד או שם קובץ", "Zielordner oder Dateiname", "Carpeta de destino o nombre de archivo"],
+  "Let the agent choose": ["לפי בחירת הסוכן", "Vom Agenten auswählen lassen", "Dejar que el agente elija"],
+  "Also import the adventure into my local Studio": ["לייבא את ההרפתקה גם לסטודיו המקומי שלי", "Abenteuer auch in mein lokales Studio importieren", "Importar también la aventura en mi Studio local"],
+  "A local agent with desktop access can import the file. Other agents can deliver it for you to open in Studio.": ["סוכן מקומי עם גישה לשולחן העבודה יכול לייבא את הקובץ. סוכנים אחרים יכולים למסור לכם את הקובץ לפתיחה בסטודיו.", "Ein lokaler Agent mit Desktopzugriff kann die Datei importieren. Andere Agenten können sie zum Öffnen in Studio bereitstellen.", "Un agente local con acceso al escritorio puede importar el archivo. Otros agentes pueden entregártelo para abrirlo en Studio."],
+  "Back": ["הקודם", "Zurück", "Atrás"],
+  "Next": ["הבא", "Weiter", "Siguiente"],
+  "Generate prompt": ["יצירת ההנחיה", "Anweisung erstellen", "Generar instrucciones"],
+  "Cancel": ["ביטול", "Abbrechen", "Cancelar"],
+  "Create an adventure with AI": ["יצירת הרפתקה בעזרת בינה מלאכותית", "Abenteuer mit KI erstellen", "Crear una aventura con IA"],
+  "Paste this prompt into your AI agent and attach your Word or PDF script.": ["הדביקו את ההנחיה בסוכן הבינה המלאכותית שלכם וצרפו את המחזה כקובץ Word או PDF.", "Fügen Sie diese Anweisung in Ihren KI-Agenten ein und hängen Sie Ihr Skript als Word- oder PDF-Datei an.", "Pega estas instrucciones en tu agente de IA y adjunta el guion en Word o PDF."],
+  "Adventure creation prompt": ["הנחיה ליצירת הרפתקה", "Anweisung zur Abenteuererstellung", "Instrucciones para crear la aventura"],
+  "Copy prompt": ["העתקת ההנחיה", "Anweisung kopieren", "Copiar instrucciones"],
+  "Prompt copied": ["ההנחיה הועתקה", "Anweisung kopiert", "Instrucciones copiadas"],
+  "Press Ctrl+C to copy the selected prompt.": ["לחצו על Ctrl+C כדי להעתיק את ההנחיה המסומנת.", "Drücken Sie Strg+C, um die markierte Anweisung zu kopieren.", "Pulsa Ctrl+C para copiar el texto seleccionado."],
+  "Help": ["עזרה", "Hilfe", "Ayuda"],
+  "About": ["אודות", "Über Stagecue", "Acerca de"],
+  "Written by Adi Barda": ["פותח על ידי עדי ברדה (Adi Barda)", "Entwickelt von Adi Barda", "Desarrollado por Adi Barda"],
+  "Technology credits": ["קרדיטים לטכנולוגיות", "Verwendete Technologien", "Créditos tecnológicos"],
+  "Interface": ["ממשק משתמש", "Benutzeroberfläche", "Interfaz"],
+  "Browser APIs": ["ממשקי הדפדפן", "Browser-APIs", "API del navegador"],
+  "Adventure playback": ["הצגת הרפתקאות", "Abenteuerwiedergabe", "Reproducción de aventuras"],
+  "Local Hebrew recognition": ["זיהוי דיבור מקומי בעברית", "Lokale hebräische Spracherkennung", "Reconocimiento local de hebreo"],
+  "Hebrew voices": ["קולות בעברית", "Hebräische Stimmen", "Voces hebreas"],
+  "Audio processing": ["עיבוד שמע", "Audioverarbeitung", "Procesamiento de audio"],
+  "Windows desktop": ["יישום Windows", "Windows-Desktop", "Escritorio de Windows"],
+  "Build and testing": ["בנייה ובדיקות", "Build und Tests", "Compilación y pruebas"],
+  "Multilingual recognition (full edition)": ["זיהוי רב־לשוני (המהדורה המלאה)", "Mehrsprachige Erkennung (Vollversion)", "Reconocimiento multilingüe (edición completa)"],
+  "Recognized": [
+    "זוהה",
+    "Erkannt",
+    "Reconocido"
+  ],
+  "Missed or different": [
+    "חסר או שונה",
+    "Fehlt oder weicht ab",
+    "Ausente o diferente"
+  ],
+  "Not heard yet": [
+    "טרם נשמע",
+    "Noch nicht gehört",
+    "Aún no se ha oído"
+  ],
+  "Skipped in matching": [
+    "לא נדרש להתאמה",
+    "Für den Abgleich optional",
+    "Opcional para la coincidencia"
+  ],
+  "Rehearsal": [
+    "חזרה",
+    "Probe",
+    "Ensayo"
+  ],
+  "Script editor": [
+    "עורך התסריטים",
+    "Skripteditor",
+    "Editor de guiones"
+  ],
+  "General settings": [
+    "הגדרות כלליות",
+    "Allgemeine Einstellungen",
+    "Configuración general"
+  ],
+  "System language": [
+    "שפת הממשק",
+    "Oberflächensprache",
+    "Idioma de la interfaz"
+  ],
+  "Local workspace": [
+    "סביבת עבודה מקומית",
+    "Lokaler Arbeitsbereich",
+    "Espacio de trabajo local"
+  ],
+  "ACTOR WORKSPACE": [
+    "סביבת השחקן",
+    "SCHAUSPIELBEREICH",
+    "ESPACIO DEL INTÉRPRETE"
+  ],
+  "Rehearsal studio": [
+    "אולפן חזרות",
+    "Probenstudio",
+    "Estudio de ensayo"
+  ],
+  "Shape your adventure, record your cues, and prepare to rehearse.": [
+    "ערכו את ההרפתקה, הקליטו רפליקות והתכוננו לחזרה.",
+    "Abenteuer bearbeiten, Einsätze aufnehmen und die Probe vorbereiten.",
+    "Edita la aventura, graba las intervenciones y prepara el ensayo."
+  ],
+  "Practice your lines with a responsive rehearsal partner.": [
+    "תרגלו את השורות עם שותף להרפתקה שמגיב לדיבור שלכם.",
+    "Übe deinen Text mit einem Spielpartner, der auf dich reagiert.",
+    "Practica tus líneas con un compañero de aventura que responde a tu voz."
+  ],
+  "ACTIVE SCRIPT": [
+    "תסריט פעיל",
+    "AKTUELLES SKRIPT",
+    "GUION ACTIVO"
+  ],
+  "Active script": [
+    "תסריט פעיל",
+    "Aktuelles Skript",
+    "Guion activo"
+  ],
+  "Rehearsal workspace": [
+    "סביבת החזרות",
+    "Probenbereich",
+    "Espacio de ensayo"
+  ],
+  "Ready": [
+    "מוכן",
+    "Bereit",
+    "Listo"
+  ],
+  "Listening": [
+    "מקשיב",
+    "Hört zu",
+    "Escuchando"
+  ],
+  "Please say the whole line again. Listening…": ["יש לומר שוב את כל המשפט. מקשיב…", "Bitte sprich den ganzen Satz noch einmal. Ich höre zu…", "Vuelve a decir la frase completa. Escuchando…"],
+  "Waiting for recognition…": [
+    "ממתין לתוצאת הזיהוי…",
+    "Warte auf Spracherkennung…",
+    "Esperando el reconocimiento de voz…"
+  ],
+  "Cue fired": [
+    "הרפליקה הופעלה",
+    "Einsatz ausgelöst",
+    "Intervención activada"
+  ],
+  "Playing cue": [
+    "הרפליקה מתנגנת",
+    "Einsatz läuft",
+    "Reproduciendo intervención"
+  ],
+  "Paused": [
+    "מושהה",
+    "Pausiert",
+    "En pausa"
+  ],
+  "Error": [
+    "שגיאה",
+    "Fehler",
+    "Error"
+  ],
+  "Adventure complete": [
+    "ההרפתקה הסתיימה",
+    "Abenteuer beendet",
+    "Aventura terminada"
+  ],
+  "SceneMax connection": [
+    "חיבור ל־SceneMax",
+    "SceneMax-Verbindung",
+    "Conexión de SceneMax"
+  ],
+  "Server password": [
+    "סיסמת השרת",
+    "Serverpasswort",
+    "Contraseña del servidor"
+  ],
+  "SceneMax rehearsal player": [
+    "נגן החזרות של SceneMax",
+    "SceneMax-Probenspieler",
+    "Reproductor de ensayo SceneMax"
+  ],
+  "STAGE MONITOR": [
+    "תצוגת הבמה",
+    "BÜHNENANSICHT",
+    "VISTA DEL ESCENARIO"
+  ],
+  "Toggle fullscreen": [
+    "מעבר למסך מלא או חזרה",
+    "Vollbild umschalten",
+    "Alternar pantalla completa"
+  ],
+  "REHEARSAL SCRIPT": [
+    "תסריט החזרה",
+    "PROBENSKRIPT",
+    "GUION DE ENSAYO"
+  ],
+  "Hebrew": [
+    "עברית",
+    "Hebräisch",
+    "Hebreo"
+  ],
+  "cues": [
+    "רפליקות",
+    "Einsätze",
+    "intervenciones"
+  ],
+  "SceneMax is unavailable. You can continue rehearsing.": [
+    "SceneMax אינו זמין. ניתן להמשיך בחזרה.",
+    "SceneMax ist nicht verfügbar. Die Probe kann weitergehen.",
+    "SceneMax no está disponible. Puedes continuar el ensayo."
+  ],
+  "Reload player": [
+    "טעינת הנגן מחדש",
+    "Spieler neu laden",
+    "Recargar reproductor"
+  ],
+  "ACTOR LINE": [
+    "שורת השחקן",
+    "DEIN TEXT",
+    "TU LÍNEA"
+  ],
+  "VIRTUAL PARTNER": [
+    "שותף וירטואלי",
+    "VIRTUELLER PARTNER",
+    "COMPAÑERO VIRTUAL"
+  ],
+  "Script hidden": [
+    "התסריט מוסתר",
+    "Skript ausgeblendet",
+    "Guion oculto"
+  ],
+  "Loading SceneMax…": [
+    "טוען את SceneMax…",
+    "SceneMax wird geladen…",
+    "Cargando SceneMax…"
+  ],
+  "Connecting…": [
+    "מתחבר…",
+    "Verbindung wird aufgebaut…",
+    "Conectando…"
+  ],
+  "Resume": [
+    "המשך",
+    "Fortsetzen",
+    "Continuar"
+  ],
+  "Pause": [
+    "השהיה",
+    "Pause",
+    "Pausar"
+  ],
+  "Loading…": ["טוען…", "Wird geladen…", "Cargando…"],
+  "Play": [
+    "הפעלה",
+    "Spielen",
+    "Reproducir"
+  ],
+  "Stop rehearsal": [
+    "עצירת החזרה",
+    "Probe stoppen",
+    "Detener ensayo"
+  ],
+  "Replay last cue": [
+    "ניגון חוזר של הרפליקה האחרונה",
+    "Letzten Einsatz wiederholen",
+    "Repetir última intervención"
+  ],
+  "Manually fire current cue": [
+    "הפעלת הרפליקה הנוכחית ידנית",
+    "Aktuellen Einsatz manuell auslösen",
+    "Activar la intervención actual"
+  ],
+  "Restart rehearsal": [
+    "התחלת החזרה מחדש",
+    "Probe neu starten",
+    "Reiniciar ensayo"
+  ],
+  "Cue sheet": [
+    "רשימת רפליקות",
+    "Einsatzliste",
+    "Lista de intervenciones"
+  ],
+  "Jump to": [
+    "מעבר אל",
+    "Springen zu",
+    "Ir a"
+  ],
+  "Actor line": [
+    "שורת השחקן",
+    "Dein Text",
+    "Tu línea"
+  ],
+  "Virtual partner": [
+    "שותף וירטואלי",
+    "Virtueller Partner",
+    "Compañero virtual"
+  ],
+  "Current": [
+    "נוכחית",
+    "Aktuell",
+    "Actual"
+  ],
+  "Adventure progress": [
+    "התקדמות בהרפתקה",
+    "Abenteuerfortschritt",
+    "Progreso de la aventura"
+  ],
+  "Show script": [
+    "הצגת התסריט",
+    "Skript anzeigen",
+    "Mostrar guion"
+  ],
+  "Hide script": [
+    "הסתרת התסריט",
+    "Skript ausblenden",
+    "Ocultar guion"
+  ],
+  "Speech recognition": [
+    "זיהוי דיבור",
+    "Spracherkennung",
+    "Reconocimiento de voz"
+  ],
+  "Mic on": [
+    "המיקרופון פעיל",
+    "Mikrofon an",
+    "Micrófono activo"
+  ],
+  "Simulated": [
+    "הדמיה",
+    "Simuliert",
+    "Simulado"
+  ],
+  "Mic off": [
+    "המיקרופון כבוי",
+    "Mikrofon aus",
+    "Micrófono apagado"
+  ],
+  "INPUT SOURCE": [
+    "מקור קלט",
+    "EINGABEQUELLE",
+    "FUENTE DE ENTRADA"
+  ],
+  "Input source": [
+    "מקור קלט",
+    "Eingabequelle",
+    "Fuente de entrada"
+  ],
+  "Microphone level": [
+    "עוצמת המיקרופון",
+    "Mikrofonpegel",
+    "Nivel del micrófono"
+  ],
+  "Simulated Hebrew utterance": [
+    "טקסט בעברית להדמיה",
+    "Simulierter hebräischer Text",
+    "Frase simulada en hebreo"
+  ],
+  "Type a line or use the current cue": [
+    "הקלידו שורה או השתמשו ברפליקה הנוכחית",
+    "Text eingeben oder aktuellen Einsatz verwenden",
+    "Escribe una línea o usa la intervención actual"
+  ],
+  "Simulate": [
+    "הדמיה",
+    "Simulieren",
+    "Simular"
+  ],
+  "Hebrew recognition runs on this computer.": [
+    "זיהוי הדיבור בעברית פועל במחשב הזה.",
+    "Die hebräische Spracherkennung läuft auf diesem Computer.",
+    "El reconocimiento en hebreo se ejecuta en este equipo."
+  ],
+  "Browser speech may use an online service.": [
+    "זיהוי הדיבור בדפדפן עשוי להשתמש בשירות מקוון.",
+    "Die Browser-Spracherkennung nutzt möglicherweise einen Onlinedienst.",
+    "El navegador puede usar un servicio de voz en línea."
+  ],
+  "Latest hypothesis": [
+    "תמלול אחרון",
+    "Letzte Erkennung",
+    "Última transcripción"
+  ],
+  "Word match ·": [
+    "התאמת מילים ·",
+    "Wortabgleich ·",
+    "Coincidencia de palabras ·"
+  ],
+  "· Alternative phrasing": [
+    "· ניסוח חלופי",
+    "· Alternative Formulierung",
+    "· Frase alternativa"
+  ],
+  "Optional": [
+    "רשות",
+    "Optional",
+    "Opcional"
+  ],
+  "Hide diagnostics": [
+    "הסתרת נתוני האבחון",
+    "Diagnose ausblenden",
+    "Ocultar diagnóstico"
+  ],
+  "Match diagnostics": [
+    "אבחון התאמה",
+    "Abgleichdiagnose",
+    "Diagnóstico de coincidencia"
+  ],
+  "Session log": [
+    "יומן החזרה",
+    "Probenprotokoll",
+    "Registro del ensayo"
+  ],
+  "events": [
+    "אירועים",
+    "Ereignisse",
+    "eventos"
+  ],
+  "Waiting for rehearsal": [
+    "ממתין לתחילת החזרה",
+    "Warten auf die Probe",
+    "Esperando el ensayo"
+  ],
+  "Cue events will appear here when you start.": [
+    "אירועי החזרה יוצגו כאן עם תחילתה.",
+    "Nach dem Start erscheinen hier die Einsätze.",
+    "Aquí aparecerán los eventos cuando empiece el ensayo."
+  ],
+  "Scene attached. Save the script to use it in rehearsal.": [
+    "הסצנה צורפה. שמרו את התסריט כדי להשתמש בה בחזרה.",
+    "Szene angehängt. Speichere das Skript für die Probe.",
+    "Escena adjunta. Guarda el guion para usarla en el ensayo."
+  ],
+  "Unsaved changes": [
+    "שינויים שטרם נשמרו",
+    "Ungespeicherte Änderungen",
+    "Cambios sin guardar"
+  ],
+  "Saved locally": [
+    "נשמר במחשב",
+    "Lokal gespeichert",
+    "Guardado en el equipo"
+  ],
+  "Cue test complete": [
+    "בדיקת הרפליקה הסתיימה",
+    "Einsatztest abgeschlossen",
+    "Prueba terminada"
+  ],
+  "Save script": [
+    "שמירת התסריט",
+    "Skript speichern",
+    "Guardar guion"
+  ],
+  "Untitled adventure": [
+    "הרפתקה ללא שם",
+    "Unbenanntes Abenteuer",
+    "Aventura sin título"
+  ],
+  "New": [
+    "חדש",
+    "Neu",
+    "Nuevo"
+  ],
+  "Duplicate": [
+    "שכפול",
+    "Duplizieren",
+    "Duplicar"
+  ],
+  "Import JSON": [
+    "ייבוא JSON",
+    "JSON importieren",
+    "Importar JSON"
+  ],
+  "Export JSON": [
+    "ייצוא JSON",
+    "JSON exportieren",
+    "Exportar JSON"
+  ],
+  "SceneMax scene": [
+    "סצנת SceneMax",
+    "SceneMax-Szene",
+    "Escena de SceneMax"
+  ],
+  "Attach a SceneMax web export or a complete project folder.": [
+    "צרפו ייצוא לאינטרנט של SceneMax או תיקיית פרויקט שלמה.",
+    "SceneMax-Webexport oder vollständigen Projektordner anhängen.",
+    "Adjunta una exportación web de SceneMax o la carpeta completa del proyecto."
+  ],
+  "Scene ZIP": [
+    "קובץ ZIP של הסצנה",
+    "Szenen-ZIP",
+    "ZIP de la escena"
+  ],
+  "Scene folder": [
+    "תיקיית הסצנה",
+    "Szenenordner",
+    "Carpeta de la escena"
+  ],
+  "Detach scene": [
+    "ניתוק הסצנה",
+    "Szene lösen",
+    "Desvincular escena"
+  ],
+  "Importing adventure…": [
+    "מייבא הרפתקה…",
+    "Abenteuer wird importiert…",
+    "Importando aventura…"
+  ],
+  "Imported · save to keep this script": [
+    "יובא · שמרו את התסריט",
+    "Importiert · zum Behalten speichern",
+    "Importado · guarda el guion"
+  ],
+  "Import failed:": [
+    "הייבוא נכשל:",
+    "Import fehlgeschlagen:",
+    "Error al importar:"
+  ],
+  "Script title": [
+    "שם התסריט",
+    "Skripttitel",
+    "Título del guion"
+  ],
+  "Language": [
+    "שפת התסריט",
+    "Skriptsprache",
+    "Idioma del guion"
+  ],
+  "Version": [
+    "גרסה",
+    "Version",
+    "Versión"
+  ],
+  "Cue sequence": [
+    "סדר הרפליקות",
+    "Einsatzfolge",
+    "Secuencia de intervenciones"
+  ],
+  "Add cue": [
+    "הוספת רפליקה",
+    "Einsatz hinzufügen",
+    "Añadir intervención"
+  ],
+  "Cue": [
+    "רפליקה",
+    "Einsatz",
+    "Intervención"
+  ],
+  "Move up": [
+    "הזזה למעלה",
+    "Nach oben",
+    "Subir"
+  ],
+  "Move down": [
+    "הזזה למטה",
+    "Nach unten",
+    "Bajar"
+  ],
+  "Remove cue": [
+    "הסרת רפליקה",
+    "Einsatz entfernen",
+    "Eliminar intervención"
+  ],
+  "Speaker": [
+    "דמות",
+    "Sprecher",
+    "Personaje"
+  ],
+  "Turn type": [
+    "סוג הרפליקה",
+    "Einsatzart",
+    "Tipo de intervención"
+  ],
+  "Human actor": [
+    "שחקן אנושי",
+    "Schauspieler",
+    "Intérprete"
+  ],
+  "Script line": [
+    "שורת התסריט",
+    "Skriptzeile",
+    "Línea del guion"
+  ],
+  "Wrap optional words in # signs, for example": [
+    "סמנו מילים שאינן חובה בין סימני #, למשל",
+    "Optionale Wörter mit # umschließen, zum Beispiel",
+    "Rodea las palabras opcionales con #, por ejemplo"
+  ],
+  ". You can say them or leave them out.": [
+    ". אפשר לומר אותן או לדלג עליהן.",
+    ". Du kannst sie sagen oder weglassen.",
+    ". Puedes decirlas u omitirlas."
+  ],
+  "Select words in the script line first.": [
+    "תחילה בחרו מילים בשורת התסריט.",
+    "Wähle zuerst Wörter im Skripttext aus.",
+    "Selecciona primero palabras de la línea."
+  ],
+  "Mark selection optional": [
+    "סימון הבחירה כרשות",
+    "Auswahl als optional markieren",
+    "Marcar selección como opcional"
+  ],
+  "Alternative phrasings · one per line": [
+    "ניסוחים חלופיים · אחד בכל שורה",
+    "Alternative Formulierungen · eine je Zeile",
+    "Frases alternativas · una por línea"
+  ],
+  "Match threshold": [
+    "סף התאמה",
+    "Abgleichschwelle",
+    "Umbral de coincidencia"
+  ],
+  "Add action": [
+    "הוספת פעולה",
+    "Aktion hinzufügen",
+    "Añadir acción"
+  ],
+  "Select an action…": [
+    "בחירת פעולה…",
+    "Aktion wählen…",
+    "Selecciona una acción…"
+  ],
+  "Wait 500 ms": [
+    "המתנה של 500 אלפיות השנייה",
+    "500 ms warten",
+    "Esperar 500 ms"
+  ],
+  "YouTube clip": [
+    "סרטון YouTube",
+    "YouTube-Video",
+    "Vídeo de YouTube"
+  ],
+  "SceneMax broadcast": [
+    "שידור ל־SceneMax",
+    "SceneMax-Nachricht",
+    "Mensaje de SceneMax"
+  ],
+  "Action timing": [
+    "תזמון פעולות",
+    "Aktionsablauf",
+    "Orden de acciones"
+  ],
+  "Run in sequence": [
+    "ביצוע ברצף",
+    "Nacheinander",
+    "En secuencia"
+  ],
+  "Run in parallel": [
+    "ביצוע במקביל",
+    "Parallel",
+    "En paralelo"
+  ],
+  "YouTube link": [
+    "קישור ל־YouTube",
+    "YouTube-Link",
+    "Enlace de YouTube"
+  ],
+  "Event name": [
+    "שם האירוע",
+    "Ereignisname",
+    "Nombre del evento"
+  ],
+  "Message": [
+    "הודעה",
+    "Nachricht",
+    "Mensaje"
+  ],
+  "Remove action": [
+    "הסרת פעולה",
+    "Aktion entfernen",
+    "Eliminar acción"
+  ],
+  "Stop test": [
+    "עצירת הבדיקה",
+    "Test stoppen",
+    "Detener prueba"
+  ],
+  "Test cue": [
+    "בדיקת רפליקה",
+    "Einsatz testen",
+    "Probar intervención"
+  ],
+  "Preview closed": [
+    "התצוגה המקדימה נסגרה",
+    "Vorschau geschlossen",
+    "Vista previa cerrada"
+  ],
+  "Close preview": [
+    "סגירת התצוגה המקדימה",
+    "Vorschau schließen",
+    "Cerrar vista previa"
+  ],
+  "SceneMax connection · shared by this script": [
+    "חיבור SceneMax · משותף לכל התסריט",
+    "SceneMax-Verbindung · für das gesamte Skript",
+    "Conexión SceneMax · para todo el guion"
+  ],
+  "WebSocket gateway": [
+    "שער WebSocket",
+    "WebSocket-Gateway",
+    "Puerta de enlace WebSocket"
+  ],
+  "Project GUID": [
+    "מזהה פרויקט",
+    "Projekt-GUID",
+    "GUID del proyecto"
+  ],
+  "Session ID": [
+    "מזהה הפעלה",
+    "Sitzungs-ID",
+    "ID de sesión"
+  ],
+  "Adventure": [
+    "הרפתקה",
+    "Abenteuer",
+    "Aventura"
+  ],
+  "Server password (this tab only)": [
+    "סיסמת השרת (ללשונית זו בלבד)",
+    "Serverpasswort (nur dieser Tab)",
+    "Contraseña del servidor (solo esta pestaña)"
+  ],
+  "Remove connection": [
+    "הסרת החיבור",
+    "Verbindung entfernen",
+    "Eliminar conexión"
+  ],
+  "Advanced settings": ["הגדרות מתקדמות", "Erweiterte Einstellungen", "Configuración avanzada"],
+  "Advanced cue settings": [
+    "הגדרות רפליקה מתקדמות",
+    "Erweiterte Einsatzeinstellungen",
+    "Ajustes avanzados de la intervención"
+  ],
+  "Minimum current-line score": [
+    "ניקוד מינימלי לשורה הנוכחית",
+    "Mindestwert für die aktuelle Zeile",
+    "Puntuación mínima de la línea actual"
+  ],
+  "Terminal evidence": [
+    "זיהוי סוף השורה",
+    "Erkennung des Zeilenendes",
+    "Detección del final de la línea"
+  ],
+  "Use script setting": [
+    "לפי הגדרת התסריט",
+    "Skripteinstellung verwenden",
+    "Usar el ajuste del guion"
+  ],
+  "Required": [
+    "חובה",
+    "Erforderlich",
+    "Obligatorio"
+  ],
+  "Cue ID": [
+    "מזהה רפליקה",
+    "Einsatz-ID",
+    "ID de intervención"
+  ],
+  "Next cue": [
+    "הרפליקה הבאה",
+    "Nächster Einsatz",
+    "Siguiente intervención"
+  ],
+  "End adventure": [
+    "סיום ההרפתקה",
+    "Abenteuer beenden",
+    "Terminar aventura"
+  ],
+  "Cue actions (JSON)": [
+    "פעולות הרפליקה (JSON)",
+    "Einsatzaktionen (JSON)",
+    "Acciones de la intervención (JSON)"
+  ],
+  "Media library ·": [
+    "ספריית מדיה ·",
+    "Medienbibliothek ·",
+    "Biblioteca multimedia ·"
+  ],
+  "assets": [
+    "קובצי מדיה",
+    "Mediendateien",
+    "archivos"
+  ],
+  "Upload matching filenames to reconnect imported media. Files stay in this browser.": [
+    "העלו קבצים עם שמות תואמים כדי לחבר מחדש מדיה שיובאה. הקבצים נשמרים בדפדפן זה.",
+    "Gleichnamige Dateien laden, um importierte Medien zu verbinden. Sie bleiben in diesem Browser.",
+    "Carga archivos con nombres coincidentes para vincular los medios. Se guardan en este navegador."
+  ],
+  "Add or reconnect media": [
+    "הוספה או חיבור מחדש של מדיה",
+    "Medien hinzufügen oder neu verbinden",
+    "Añadir o volver a vincular medios"
+  ],
+  "Unsupported file": [
+    "קובץ לא נתמך",
+    "Datei nicht unterstützt",
+    "Archivo no compatible"
+  ],
+  "Ambiguous file mapping:": [
+    "שיוך קובץ לא חד־משמעי:",
+    "Mehrdeutige Dateizuordnung:",
+    "Asignación de archivo ambigua:"
+  ],
+  "Media type mismatch": [
+    "סוג המדיה אינו תואם",
+    "Medientyp stimmt nicht überein",
+    "El tipo de archivo no coincide"
+  ],
+  "Preview": [
+    "תצוגה מקדימה",
+    "Vorschau",
+    "Vista previa"
+  ],
+  "Preview unavailable. Reconnect the matching file.": [
+    "התצוגה המקדימה אינה זמינה. חברו מחדש את הקובץ התואם.",
+    "Vorschau nicht verfügbar. Passende Datei erneut verbinden.",
+    "Vista previa no disponible. Vuelve a vincular el archivo correspondiente."
+  ],
+  "Recognition settings": [
+    "הגדרות זיהוי דיבור",
+    "Erkennungseinstellungen",
+    "Ajustes de reconocimiento"
+  ],
+  "Provider, speech detection, thresholds and history weights": [
+    "ספק זיהוי, איתור דיבור, ספי התאמה ומשקלי היסטוריה",
+    "Anbieter, Spracherkennung, Schwellenwerte und Verlaufsgewichtung",
+    "Proveedor, detección de voz, umbrales y ponderación del historial"
+  ],
+  "Reconnect missing media in the library:": [
+    "חברו מחדש את המדיה החסרה בספרייה:",
+    "Fehlende Medien in der Bibliothek neu verbinden:",
+    "Vuelve a vincular los archivos que faltan en la biblioteca:"
+  ],
+  "Simulator cue button": [
+    "כפתור הרפליקה בהדמיה",
+    "Einsatztaste im Simulator",
+    "Botón de intervención del simulador"
+  ],
+  "Assign a button on your paired joystick to fire the current cue. Remotes that send keyboard presses also work.": [
+    "הקצו כפתור בבקר המחובר להפעלת הרפליקה הנוכחית. אפשר להשתמש גם בשלט שמדמה לחיצות מקלדת.",
+    "Weise deinem Controller eine Taste für den aktuellen Einsatz zu. Fernbedienungen mit Tastatureingaben funktionieren ebenfalls.",
+    "Asigna un botón del mando para activar la intervención actual. También funcionan mandos que envían pulsaciones de teclado."
+  ],
+  "If your controller is asleep, press and release a button to wake it.": [
+    "כדי להעיר את הבקר לחצו על כפתור ושחררו אותו.",
+    "Drücke kurz eine Taste, um den Controller zu wecken.",
+    "Pulsa y suelta un botón para activar el mando."
+  ],
+  "Press and release the button you want to use. If this is its first press, press it again.": [
+    "לחצו ושחררו את הכפתור הרצוי. אם זו הלחיצה הראשונה, לחצו שוב.",
+    "Gewünschte Taste drücken und loslassen. Bei der ersten Betätigung erneut drücken.",
+    "Pulsa y suelta el botón que quieras usar. Si es la primera pulsación, repítela."
+  ],
+  "Cancel assignment": [
+    "ביטול ההקצאה",
+    "Zuweisung abbrechen",
+    "Cancelar asignación"
+  ],
+  "Assign button": [
+    "הקצאת כפתור",
+    "Taste zuweisen",
+    "Asignar botón"
+  ],
+  "Clear assignment": [
+    "מחיקת ההקצאה",
+    "Zuweisung löschen",
+    "Borrar asignación"
+  ],
+  "Done": [
+    "סיום",
+    "Fertig",
+    "Listo"
+  ],
+  "The microphone list is unavailable.": [
+    "רשימת המיקרופונים אינה זמינה.",
+    "Mikrofonliste nicht verfügbar.",
+    "La lista de micrófonos no está disponible."
+  ],
+  "Opening microphone…": [
+    "פותח מיקרופון…",
+    "Mikrofon wird geöffnet…",
+    "Abriendo micrófono…"
+  ],
+  "Speak into": [
+    "דברו אל",
+    "Sprich in",
+    "Habla por"
+  ],
+  "Signal reaches the speech threshold.": [
+    "האות מגיע לסף זיהוי הדיבור.",
+    "Signal erreicht die Sprachschwelle.",
+    "La señal alcanza el umbral de voz."
+  ],
+  "Signal is low. Try Quiet input or raise the Windows input volume.": [
+    "האות חלש. נסו קלט חלש או הגבירו את עוצמת הקלט ב־Windows.",
+    "Schwaches Signal. Leisen Eingang wählen oder Windows-Eingangspegel erhöhen.",
+    "Señal baja. Activa Entrada débil o sube el volumen de entrada en Windows."
+  ],
+  "No signal. Check mute or select another microphone.": [
+    "אין אות. בדקו השתקה או בחרו מיקרופון אחר.",
+    "Kein Signal. Stummschaltung prüfen oder anderes Mikrofon wählen.",
+    "Sin señal. Comprueba el silencio o selecciona otro micrófono."
+  ],
+  "Microphone": [
+    "מיקרופון",
+    "Mikrofon",
+    "Micrófono"
+  ],
+  "System default": [
+    "ברירת המחדל של המערכת",
+    "Systemstandard",
+    "Predeterminado del sistema"
+  ],
+  "Saved microphone": [
+    "מיקרופון שמור",
+    "Gespeichertes Mikrofon",
+    "Micrófono guardado"
+  ],
+  "Quiet input": [
+    "קלט חלש",
+    "Leiser Eingang",
+    "Entrada débil"
+  ],
+  "Stop check": [
+    "עצירת הבדיקה",
+    "Prüfung stoppen",
+    "Detener comprobación"
+  ],
+  "Check microphone": [
+    "בדיקת מיקרופון",
+    "Mikrofon prüfen",
+    "Comprobar micrófono"
+  ],
+  "Test input level": [
+    "עוצמת קלט בבדיקה",
+    "Test-Eingangspegel",
+    "Nivel de entrada de prueba"
+  ],
+  "Listening on": [
+    "מקשיב באמצעות",
+    "Aufnahme mit",
+    "Escuchando con"
+  ],
+  "Open StageCue file": [
+    "פתיחת קובץ StageCue",
+    "StageCue-Datei öffnen",
+    "Abrir archivo StageCue"
+  ],
+  "Export StageCue file": [
+    "ייצוא קובץ StageCue",
+    "StageCue-Datei exportieren",
+    "Exportar archivo StageCue"
+  ],
+  "Preparing package…": [
+    "מכין חבילה…",
+    "Paket wird vorbereitet…",
+    "Preparando paquete…"
+  ],
+  "Local Hebrew ASR": [
+    "זיהוי עברית מקומי",
+    "Lokale Hebräisch-Erkennung",
+    "Reconocimiento local de hebreo"
+  ],
+  "Browser speech": [
+    "זיהוי דיבור בדפדפן",
+    "Browser-Spracherkennung",
+    "Reconocimiento del navegador"
+  ],
+  "Simulator": [
+    "הדמיה",
+    "Simulator",
+    "Simulador"
+  ],
+  "No button assigned": [
+    "לא הוקצה כפתור",
+    "Keine Taste zugewiesen",
+    "Ningún botón asignado"
+  ],
+  "Keyboard input": [
+    "קלט מקלדת",
+    "Tastatureingabe",
+    "Entrada de teclado"
+  ],
+  "Button": [
+    "כפתור",
+    "Taste",
+    "Botón"
+  ],
+  "Endpoint to media onset · p50": [
+    "מסוף הדיבור עד תחילת הניגון · חציון",
+    "Sprechende bis Wiedergabe · Median",
+    "Fin de voz a reproducción · mediana"
+  ],
+  "Silence": [
+    "שקט",
+    "Stille",
+    "Silencio"
+  ],
+  "ms · Decoder tail": [
+    "מ״ש · סיום הפענוח",
+    "ms · Dekodierung",
+    "ms · Decodificación"
+  ],
+  "ms · Endpoint": [
+    "מ״ש · סוף דיבור",
+    "ms · Sprechende",
+    "ms · Fin de voz"
+  ],
+  "· ASR": [
+    "· זיהוי דיבור",
+    "· Spracherkennung",
+    "· Reconocimiento"
+  ],
+  "· Decision": [
+    "· החלטה",
+    "· Entscheidung",
+    "· Decisión"
+  ],
+  "· Dispatch": [
+    "· שליחה",
+    "· Auslösung",
+    "· Envío"
+  ],
+  "· Onset": [
+    "· תחילת ניגון",
+    "· Beginn",
+    "· Inicio"
+  ],
+  "· line": [
+    "· שורה",
+    "· Zeile",
+    "· línea"
+  ],
+  "· context": [
+    "· הקשר",
+    "· Kontext",
+    "· contexto"
+  ],
+  "· match": [
+    "· התאמה",
+    "· Abgleich",
+    "· coincidencia"
+  ],
+  "ms": [
+    "מ״ש",
+    "ms",
+    "ms"
+  ],
+  "Waiting for a line": [
+    "ממתין לשורה",
+    "Warten auf Text",
+    "Esperando una línea"
+  ],
+  "Waiting for the rest of the turn": [
+    "ממתין להמשך השורה",
+    "Warten auf den restlichen Text",
+    "Esperando el resto de la línea"
+  ],
+  "Listening for the rest of the line": [
+    "מקשיב להמשך השורה",
+    "Hört auf den restlichen Text",
+    "Escuchando el resto de la línea"
+  ],
+  "Waiting for complete line": [
+    "ממתין לשורה שלמה",
+    "Warten auf vollständige Zeile",
+    "Esperando la línea completa"
+  ],
+  "Current line below minimum": [
+    "ניקוד השורה נמוך מהסף",
+    "Zeilenwert unter Minimum",
+    "Puntuación por debajo del mínimo"
+  ],
+  "Below cue threshold": [
+    "מתחת לסף ההתאמה",
+    "Unter der Einsatzschwelle",
+    "Por debajo del umbral"
+  ],
+  "Waiting for line ending": [
+    "ממתין לסוף השורה",
+    "Warten auf das Zeilenende",
+    "Esperando el final de la línea"
+  ],
+  "Ambiguous prefix": [
+    "תחילת השורה אינה חד־משמעית",
+    "Mehrdeutiger Anfang",
+    "Inicio ambiguo"
+  ],
+  "Cooldown": [
+    "השהיה בין רפליקות",
+    "Sperrzeit",
+    "Intervalo de espera"
+  ],
+  "Matched": [
+    "נמצאה התאמה",
+    "Übereinstimmung",
+    "Coincidencia"
+  ],
+  "Rehearsal started": [
+    "החזרה התחילה",
+    "Probe gestartet",
+    "Ensayo iniciado"
+  ],
+  "Rehearsal stopped": [
+    "החזרה נעצרה",
+    "Probe gestoppt",
+    "Ensayo detenido"
+  ],
+  "Resumed": [
+    "החזרה נמשכה",
+    "Fortgesetzt",
+    "Reanudado"
+  ],
+  "Selected": [
+    "נבחרה",
+    "Ausgewählt",
+    "Seleccionado"
+  ],
+  "Replay": [
+    "ניגון חוזר",
+    "Wiederholen",
+    "Repetir"
+  ],
+  "Missing file:": [
+    "חסר קובץ:",
+    "Fehlende Datei:",
+    "Falta el archivo:"
+  ],
+  "StageCue package exceeds 1 GB.": [
+    "גודל החבילה חורג מ־1 ג״ב.",
+    "Das StageCue-Paket überschreitet 1 GB.",
+    "El paquete StageCue supera 1 GB."
+  ],
+  "Invalid or oversized StageCue package.": [
+    "קובץ StageCue אינו תקין או גדול מדי.",
+    "Ungültiges oder zu großes StageCue-Paket.",
+    "Paquete StageCue no válido o demasiado grande."
+  ],
+  "This file is not a StageCue package.": [
+    "זה אינו קובץ StageCue.",
+    "Diese Datei ist kein StageCue-Paket.",
+    "Este archivo no es un paquete StageCue."
+  ],
+  "Unsupported StageCue package version.": [
+    "גרסת קובץ StageCue אינה נתמכת.",
+    "Nicht unterstützte StageCue-Paketversion.",
+    "Versión de paquete StageCue no compatible."
+  ],
+  "Missing SceneMax scene.": [
+    "סצנת SceneMax חסרה.",
+    "SceneMax-Szene fehlt.",
+    "Falta la escena de SceneMax."
+  ],
+  "SceneMax scene does not match the script.": [
+    "סצנת SceneMax אינה תואמת לתסריט.",
+    "SceneMax-Szene passt nicht zum Skript.",
+    "La escena de SceneMax no coincide con el guion."
+  ],
+  "audio": [
+    "שמע",
+    "Audio",
+    "Audio"
+  ],
+  "video": [
+    "וידאו",
+    "Video",
+    "Vídeo"
+  ],
+  "image": [
+    "תמונה",
+    "Bild",
+    "Imagen"
+  ],
+  "play audio": [
+    "השמעת שמע",
+    "Audio abspielen",
+    "Reproducir audio"
+  ],
+  "play video": [
+    "ניגון וידאו",
+    "Video abspielen",
+    "Reproducir vídeo"
+  ],
+  "show image": [
+    "הצגת תמונה",
+    "Bild anzeigen",
+    "Mostrar imagen"
+  ],
+  "wait": [
+    "המתנה",
+    "Warten",
+    "Esperar"
+  ],
+  "emit ws": [
+    "שליחת הודעה",
+    "Nachricht senden",
+    "Enviar mensaje"
+  ],
+  "Local ASR connection timed out.": [
+    "פג הזמן הקצוב לחיבור לזיהוי המקומי.",
+    "Zeitüberschreitung bei der lokalen Spracherkennung.",
+    "Se agotó el tiempo de conexión con el reconocimiento local."
+  ],
+  "Local ASR is offline. Start the service or choose another input.": [
+    "שירות הזיהוי המקומי אינו זמין. הפעילו אותו או בחרו מקור קלט אחר.",
+    "Lokale Spracherkennung offline. Dienst starten oder andere Eingabe wählen.",
+    "El reconocimiento local está desconectado. Inicia el servicio o elige otra entrada."
+  ],
+  "Local ASR disconnected. Restart the rehearsal to reconnect.": [
+    "שירות הזיהוי המקומי התנתק. התחילו את החזרה מחדש כדי להתחבר.",
+    "Lokale Spracherkennung getrennt. Probe neu starten.",
+    "Se desconectó el reconocimiento local. Reinicia el ensayo."
+  ],
+  "Browser speech recognition is unavailable. Choose Local Hebrew ASR or Simulator.": [
+    "זיהוי הדיבור בדפדפן אינו זמין. בחרו בזיהוי עברית מקומי או בהדמיה.",
+    "Browser-Spracherkennung nicht verfügbar. Lokale Erkennung oder Simulator wählen.",
+    "Reconocimiento del navegador no disponible. Elige el reconocimiento local o el simulador."
+  ],
+  "Microphone access denied. Allow the microphone for this site in your browser settings. In Android Settings, open Apps, choose your browser, then Permissions and Microphone. Allow access and retry.": [
+    "הגישה למיקרופון נדחתה. אפשרו לאתר להשתמש במיקרופון בהגדרות הדפדפן. בהגדרות Android בחרו באפליקציות, בדפדפן שלכם, בהרשאות ובמיקרופון. אפשרו גישה ונסו שוב.",
+    "Mikrofonzugriff verweigert. Erlaube dieser Website den Mikrofonzugriff in den Browsereinstellungen. Öffne in den Android-Einstellungen Apps, deinen Browser, Berechtigungen und Mikrofon. Erlaube den Zugriff und versuche es erneut.",
+    "Acceso al micrófono denegado. Permite el micrófono para este sitio en el navegador. En los ajustes de Android, abre Aplicaciones, elige tu navegador y entra en Permisos y Micrófono. Permite el acceso y vuelve a intentarlo."
+  ],
+  "Microphone access denied. Allow microphone access for this site in your browser settings and for your browser in device settings, then retry.": [
+    "הגישה למיקרופון נדחתה. אפשרו לאתר להשתמש במיקרופון בהגדרות הדפדפן ולדפדפן להשתמש בו בהגדרות המכשיר, ואז נסו שוב.",
+    "Mikrofonzugriff verweigert. Erlaube dieser Website den Zugriff in den Browsereinstellungen und deinem Browser in den Geräteeinstellungen. Versuche es dann erneut.",
+    "Acceso al micrófono denegado. Permite el acceso para este sitio en el navegador y para el navegador en los ajustes del dispositivo. Vuelve a intentarlo."
+  ],
+  "Microphone unavailable. Choose a connected microphone or System default.": [
+    "המיקרופון אינו זמין. בחרו מיקרופון מחובר או את ברירת המחדל של המערכת.",
+    "Mikrofon nicht verfügbar. Angeschlossenes Mikrofon oder Systemstandard wählen.",
+    "Micrófono no disponible. Selecciona uno conectado o el predeterminado."
+  ],
+  "Microphone permission denied. Allow microphone access for Stagecue and enable desktop app access in Windows microphone privacy settings.": [
+    "הגישה למיקרופון נדחתה. אפשרו גישה ל־Stagecue וליישומי מחשב בהגדרות פרטיות המיקרופון של Windows.",
+    "Mikrofonzugriff verweigert. Erlaube Stagecue und Desktop-Apps den Zugriff in den Windows-Datenschutzeinstellungen.",
+    "Permiso de micrófono denegado. Permite el acceso a Stagecue y a las aplicaciones de escritorio en la configuración de privacidad de Windows."
+  ],
+  "Windows could not open the microphone. Check its connection or select another input.": [
+    "ל־Windows אין גישה למיקרופון. בדקו את החיבור או בחרו מקור קלט אחר.",
+    "Windows konnte das Mikrofon nicht öffnen. Verbindung prüfen oder anderen Eingang wählen.",
+    "Windows no pudo abrir el micrófono. Comprueba la conexión o elige otra entrada."
+  ],
+  "Microphone disconnected. Choose an available microphone and restart rehearsal.": [
+    "המיקרופון התנתק. בחרו מיקרופון זמין והתחילו את החזרה מחדש.",
+    "Mikrofon getrennt. Verfügbares Mikrofon wählen und Probe neu starten.",
+    "Micrófono desconectado. Elige uno disponible y reinicia el ensayo."
+  ],
+  "ElevenLabs is active for this session.": ["ElevenLabs פעיל עד לסגירת התוכנה.", "ElevenLabs ist für diese Sitzung aktiv.", "ElevenLabs está activo durante esta sesión."],
+  "Local text to speech is the default.": ["ברירת המחדל היא הקראה מקומית.", "Standardmäßig werden lokale Stimmen verwendet.", "Por defecto se usan voces locales."],
+  "Optional. ElevenLabs receives the lines you synthesize and may charge your account. Your key is cleared when Studio closes.": ["לא חובה. הטקסט להקראה נשלח ל־ElevenLabs וייתכן חיוב בחשבונך. המפתח נמחק בסגירת התוכנה.", "Optional. ElevenLabs erhält den zu sprechenden Text und kann Gebühren berechnen. Der Schlüssel wird beim Schließen gelöscht.", "Opcional. ElevenLabs recibe el texto y puede cobrarte. La clave se borra al cerrar Studio."],
+  "Your ElevenLabs API key": ["מפתח ה־API שלך ל־ElevenLabs", "Dein ElevenLabs-API-Schlüssel", "Tu clave API de ElevenLabs"],
+  "Use ElevenLabs for this session": ["הפעלת ElevenLabs להפעלה זו", "ElevenLabs für diese Sitzung aktivieren", "Usar ElevenLabs durante esta sesión"],
+  "Clear key and use local voices": ["מחיקת המפתח ומעבר לקולות מקומיים", "Schlüssel löschen und lokale Stimmen verwenden", "Borrar la clave y usar voces locales"],
+  "Could not update speech settings.": ["לא ניתן לעדכן את הגדרות הדיבור.", "Spracheinstellungen konnten nicht aktualisiert werden.", "No se pudo actualizar la configuración de voz."],
+  "Edit": [
+    "עריכה",
+    "Bearbeiten",
+    "Editar"
+  ],
+  "Adventure Editor": [
+    "עורך ההרפתקאות",
+    "Abenteuereditor",
+    "Editor de aventuras"
+  ],
+  "Open Adventure file": [
+    "פתיחת קובץ הרפתקה",
+    "Abenteuerdatei öffnen",
+    "Abrir archivo de aventura"
+  ],
+  "Export Adventure File": [
+    "ייצוא קובץ הרפתקה",
+    "Abenteuerdatei exportieren",
+    "Exportar archivo de aventura"
+  ],
+  "Scripts in adventure": [
+    "תסריטים בהרפתקה",
+    "Skripte des Abenteuers",
+    "Guiones de la aventura"
+  ],
+  "Active adventure": [
+    "הרפתקה פעילה",
+    "Aktuelles Abenteuer",
+    "Aventura activa"
+  ],
+  "Adventure title": [
+    "שם ההרפתקה",
+    "Abenteuertitel",
+    "Título de la aventura"
+  ],
+  "New adventure": [
+    "הרפתקה חדשה",
+    "Neues Abenteuer",
+    "Nueva aventura"
+  ],
+  "Save adventure": [
+    "שמירת ההרפתקה",
+    "Abenteuer speichern",
+    "Guardar aventura"
+  ],
+  "Action type": [
+    "סוג פעולה",
+    "Aktionstyp",
+    "Tipo de acción"
+  ],
+  "Delete action": [
+    "מחיקת פעולה",
+    "Aktion löschen",
+    "Eliminar acción"
+  ],
+  "Add script": [
+    "הוספת תסריט",
+    "Skript hinzufügen",
+    "Añadir guion"
+  ],
+  "Untitled script": [
+    "תסריט ללא שם",
+    "Unbenanntes Skript",
+    "Guion sin título"
+  ],
+  "Duplicate script": [
+    "שכפול תסריט",
+    "Skript duplizieren",
+    "Duplicar guion"
+  ],
+  "SceneMax attachment for this script": [
+    "סצנת SceneMax לתסריט זה",
+    "SceneMax-Anhang für dieses Skript",
+    "Escena SceneMax para este guion"
+  ],
+  "Cue actions": [
+    "פעולות ברפליקה",
+    "Einsatzaktionen",
+    "Acciones de la intervención"
+  ],
+  "Adventure general settings": [
+    "הגדרות כלליות להרפתקה",
+    "Allgemeine Abenteuereinstellungen",
+    "Ajustes generales de la aventura"
+  ],
+  "Configure SceneMax connection": [
+    "הגדרת חיבור ל־SceneMax",
+    "SceneMax-Verbindung einrichten",
+    "Configurar conexión de SceneMax"
+  ],
+  "Move action up": [
+    "הזזת הפעולה למעלה",
+    "Aktion nach oben verschieben",
+    "Subir acción"
+  ],
+  "Move action down": [
+    "הזזת הפעולה למטה",
+    "Aktion nach unten verschieben",
+    "Bajar acción"
+  ],
+  "Alternative phrasings": [
+    "ניסוחים חלופיים",
+    "Alternative Formulierungen",
+    "Formulaciones alternativas"
+  ],
+  "Alternative phrasing": [
+    "ניסוח חלופי",
+    "Alternative Formulierung",
+    "Formulación alternativa"
+  ],
+  "Remove phrasing": [
+    "הסרת ניסוח",
+    "Formulierung entfernen",
+    "Eliminar formulación"
+  ],
+  "Add phrasing": [
+    "הוספת ניסוח",
+    "Formulierung hinzufügen",
+    "Añadir formulación"
+  ],
+  "Play audio": [
+    "השמעת שמע",
+    "Audio abspielen",
+    "Reproducir audio"
+  ],
+  "Play video": [
+    "הפעלת סרטון",
+    "Video abspielen",
+    "Reproducir vídeo"
+  ],
+  "Show image": [
+    "הצגת תמונה",
+    "Bild anzeigen",
+    "Mostrar imagen"
+  ],
+  "Wait": [
+    "המתנה",
+    "Warten",
+    "Esperar"
+  ],
+  "Wait (seconds)": [
+    "זמן המתנה (שניות)",
+    "Wartezeit (Sekunden)",
+    "Espera (segundos)"
+  ],
+  "Media file": [
+    "קובץ מדיה",
+    "Mediendatei",
+    "Archivo multimedia"
+  ],
+  "Choose from library": [
+    "בחירה מהספרייה",
+    "Aus Bibliothek wählen",
+    "Elegir de la biblioteca"
+  ],
+  "Browse files…": [
+    "בחירת קובץ…",
+    "Datei auswählen…",
+    "Buscar archivo…"
+  ],
+  "Minimize window": [
+    "מזעור החלון",
+    "Fenster minimieren",
+    "Minimizar ventana"
+  ],
+  "Maximize window": [
+    "הגדלת החלון",
+    "Fenster maximieren",
+    "Maximizar ventana"
+  ],
+  "Restore window": [
+    "שחזור גודל החלון",
+    "Fenstergröße wiederherstellen",
+    "Restaurar ventana"
+  ],
+  "Close window": [
+    "סגירת החלון",
+    "Fenster schließen",
+    "Cerrar ventana"
+  ],
+  "text to speech": [
+    "טקסט לדיבור",
+    "Text zu Sprache",
+    "Texto a voz"
+  ],
+  "Text to speech": [
+    "טקסט לדיבור",
+    "Text zu Sprache",
+    "Texto a voz"
+  ],
+  "Spoken text": [
+    "טקסט לדיבור",
+    "Gesprochener Text",
+    "Texto hablado"
+  ],
+  "Voice": [
+    "קול",
+    "Stimme",
+    "Voz"
+  ],
+  "Noa · Hebrew": [
+    "נועה · עברית",
+    "Noa · Hebräisch",
+    "Noa · Hebreo"
+  ],
+  "Asaf · Windows Hebrew": [
+    "אסף · עברית של Windows",
+    "Asaf · Windows Hebräisch",
+    "Asaf · Hebreo de Windows"
+  ],
+  "ElevenLabs character voice ID": ["מזהה קול הדמות ב־ElevenLabs", "ElevenLabs-Stimm-ID der Figur", "ID de voz del personaje en ElevenLabs"],
+  "Older male voice": ["קול גברי מבוגר", "Ältere Männerstimme", "Voz masculina mayor"],
+  "Line delivery": ["הנחיית משחק לרפליקה", "Sprechweise", "Interpretación de la réplica"],
+  "e.g. low and alert": ["למשל: בקול נמוך ודרוך", "z. B. leise und wachsam", "p. ej., en voz baja y alerta"],
+  "Prepare script audio": ["הכנת שמע לתסריט", "Skriptaudio vorbereiten", "Preparar audio del guion"],
+  "Generate speech": [
+    "יצירת דיבור",
+    "Sprache erzeugen",
+    "Generar voz"
+  ],
+  "Generating speech…": [
+    "יוצר דיבור…",
+    "Sprache wird erzeugt…",
+    "Generando voz…"
+  ],
+  "Speech ready": [
+    "הדיבור מוכן",
+    "Sprache bereit",
+    "Voz lista"
+  ],
+  "Omer · bundled Hebrew": [
+    "עומר · עברית מובנית",
+    "Omer · Hebräisch (mitgeliefert)",
+    "Omer · hebreo incluido"
+  ],
+  "Speaking speed": [
+    "מהירות דיבור",
+    "Sprechtempo",
+    "Velocidad del habla"
+  ],
+  "Pitch (semitones)": [
+    "גובה הצליל (חצאי טונים)",
+    "Tonhöhe (Halbtöne)",
+    "Tono (semitonos)"
+  ],
+  "This edition recognizes Hebrew speech only.": [
+    "מהדורה זו מזהה דיבור בעברית בלבד.",
+    "Diese Ausgabe erkennt nur hebräische Sprache.",
+    "Esta edición solo reconoce voz en hebreo."
+  ],
+  "Online Adventures": [
+    "הרפתקאות מקוונות",
+    "Online-Abenteuer",
+    "Aventuras en línea"
+  ],
+  "Could not read the local library": [
+    "לא ניתן לקרוא את הספרייה המקומית",
+    "Die lokale Bibliothek konnte nicht gelesen werden",
+    "No se pudo leer la biblioteca local"
+  ],
+  "Could not reach the adventure catalog": [
+    "לא ניתן להתחבר לקטלוג ההרפתקאות",
+    "Der Abenteuerkatalog ist nicht erreichbar",
+    "No se pudo acceder al catálogo"
+  ],
+  "Sign-in details were declined": [
+    "פרטי הכניסה לא התקבלו",
+    "Anmeldedaten wurden abgelehnt",
+    "Credenciales rechazadas"
+  ],
+  "Your portal account does not have access to this adventure": [
+    "לחשבון הפורטל שלך אין גישה להרפתקה זו",
+    "Dein Konto hat keinen Zugriff auf dieses Abenteuer",
+    "Tu cuenta no tiene acceso a esta aventura"
+  ],
+  "The package changed. Reload the adventure and try again.": [
+    "החבילה השתנתה. יש לטעון את ההרפתקה ולנסות שוב.",
+    "Das Paket wurde geändert. Lade das Abenteuer erneut.",
+    "El paquete ha cambiado. Vuelve a cargar la aventura."
+  ],
+  "Could not install this adventure": [
+    "התקנת ההרפתקה נכשלה",
+    "Das Abenteuer konnte nicht installiert werden",
+    "No se pudo instalar la aventura"
+  ],
+  "Installed": [
+    "מותקן",
+    "Installiert",
+    "Instalada"
+  ],
+  "Back to adventures": [
+    "חזרה להרפתקאות",
+    "Zurück zu den Abenteuern",
+    "Volver a las aventuras"
+  ],
+  "Search adventures": [
+    "חיפוש הרפתקאות",
+    "Abenteuer suchen",
+    "Buscar aventuras"
+  ],
+  "Search": [
+    "חיפוש",
+    "Suchen",
+    "Buscar"
+  ],
+  "min": [
+    "דק׳",
+    "Min.",
+    "min"
+  ],
+  "No matching adventures": [
+    "לא נמצאו הרפתקאות מתאימות",
+    "Keine passenden Abenteuer",
+    "No se encontraron aventuras"
+  ],
+  "Previous": [
+    "הקודם",
+    "Zurück",
+    "Anterior"
+  ],
+  "Installing…": [
+    "מתבצעת התקנה…",
+    "Wird installiert…",
+    "Instalando…"
+  ],
+  "Install adventure": [
+    "התקנת ההרפתקה",
+    "Abenteuer installieren",
+    "Instalar aventura"
+  ],
+  "Sign in to Abartza": [
+    "כניסה לחשבון Abartza",
+    "Bei Abartza anmelden",
+    "Iniciar sesión en Abartza"
+  ],
+  "Username": [
+    "שם משתמש",
+    "Benutzername",
+    "Usuario"
+  ],
+  "Password": [
+    "סיסמה",
+    "Passwort",
+    "Contraseña"
+  ],
+  "Loading adventures…": [
+    "ההרפתקאות נטענות…",
+    "Abenteuer werden geladen…",
+    "Cargando aventuras…"
+  ],
+  "Rehearsal language": [
+    "שפת החזרה",
+    "Probensprache",
+    "Idioma del ensayo"
+  ],
+  "Adventure translations": [
+    "תרגומי ההרפתקה",
+    "Abenteuerübersetzungen",
+    "Traducciones de la aventura"
+  ],
+  "New language tag": [
+    "קוד שפה חדש",
+    "Neuer Sprachcode",
+    "Código del nuevo idioma"
+  ],
+  "Add language": [
+    "הוספת שפה",
+    "Sprache hinzufügen",
+    "Añadir idioma"
+  ],
+  "Translation language": [
+    "שפת התרגום",
+    "Übersetzungssprache",
+    "Idioma de traducción"
+  ],
+  "Remove translation": [
+    "הסרת התרגום",
+    "Übersetzung entfernen",
+    "Eliminar traducción"
+  ],
+  "Remove this translation?": [
+    "להסיר את התרגום הזה?",
+    "Diese Übersetzung entfernen?",
+    "¿Eliminar esta traducción?"
+  ],
+  "Translated title": [
+    "כותרת מתורגמת",
+    "Übersetzter Titel",
+    "Título traducido"
+  ],
+  "Translated actor": [
+    "שם הדמות בתרגום",
+    "Übersetzter Rollenname",
+    "Nombre traducido del personaje"
+  ],
+  "Translated line": [
+    "שורה מתורגמת",
+    "Übersetzter Text",
+    "Línea traducida"
+  ],
+  "Alternative phrasings (one per line)": [
+    "ניסוחים חלופיים (אחד בכל שורה)",
+    "Alternative Formulierungen (eine pro Zeile)",
+    "Frases alternativas (una por línea)"
+  ],
+  "Voice recording": [
+    "הקלטת קול",
+    "Sprachaufnahme",
+    "Grabación de voz"
+  ],
+  "Synthesize in rehearsal language": [
+    "הקראה בשפת החזרה",
+    "In Probensprache vorlesen",
+    "Sintetizar en el idioma del ensayo"
+  ],
+  "Media replacement": [
+    "מדיה חלופית",
+    "Medienersatz",
+    "Archivo alternativo"
+  ],
+  "Use shared media": [
+    "שימוש במדיה המשותפת",
+    "Gemeinsame Medien verwenden",
+    "Usar el archivo compartido"
+  ],
+  "This language already exists.": [
+    "השפה הזאת כבר קיימת.",
+    "Diese Sprache ist bereits vorhanden.",
+    "Este idioma ya existe."
+  ],
+  "Enter a language tag such as de-DE.": [
+    "הזינו קוד שפה כגון de-DE.",
+    "Gib einen Sprachcode wie de-DE ein.",
+    "Introduce un código de idioma como de-DE."
+  ]
+}
