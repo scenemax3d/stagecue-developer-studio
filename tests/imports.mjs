@@ -33,13 +33,17 @@ function pack(id,version,count=2){
 async function load(file){
  await page.locator("input[accept='.srs']").setInputFiles(file);
  await page.locator("a[href='#editor']").waitFor();
- await page.locator("a[href='#home']").first().click();
+ assert.equal(await page.locator("header nav a[href='#home'], header .help-menu").count(),0);
+ await page.locator("header .brand").click();
  await page.locator(".developer-library").waitFor();
 }
 const library=()=>page.evaluate(()=>JSON.parse(localStorage.getItem("stagecue.projects")));
 const cards=()=>page.locator(".library-scene").count();
 try{
  await page.goto(target);
+ await page.locator(".developer-library").waitFor();
+ assert.equal(await page.locator("header nav, header .help-menu").count(),0);
+ await page.locator("header .settings-trigger").waitFor();
  const first=custom||pack("demo","1");
  await load(first);
  const before=await library();

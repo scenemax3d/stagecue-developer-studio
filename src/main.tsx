@@ -260,20 +260,20 @@ function Studio() {
     <>
       <header inert={!!loading} className={windowBridge ? "desktop-header" : undefined}>
         <div className="headwrap">
-          {!hosted && <a className="brand" href="#home" dir="ltr">
+          {!hosted && <a className="brand" href="#home" dir="ltr" title={developer ? tr("Adventure library") : undefined}>
             <span>Stagecue <small>Developer Studio</small></span>
           </a>}
-          <nav>
-            <a className={!hosted && view === "home" ? "selected" : ""} href={hosted ? "https://stagecue.abartza.com/scenes?lang=" + locale : "#home"}>
+          {(!developer || !home) && <nav>
+            {!developer && <a className={!hosted && view === "home" ? "selected" : ""} href={hosted ? "https://stagecue.abartza.com/scenes?lang=" + locale : "#home"}>
               <LibraryBig />{tr("Home")}
-            </a>
+            </a>}
             {!hosted && !home && <a className={edit ? "selected" : ""} href="#editor">
               <NotebookPen />
               {tr("Edit")}
             </a>}
-          </nav>
+          </nav>}
           {view==="player" && !home && <div className="menu-transport transport" ref={setMenuSlot} />}
-          {!playing && <HelpMenu />}
+          {!developer && !playing && <HelpMenu />}
           <button
             className="settings-trigger"
             aria-label={tr("General settings")}
