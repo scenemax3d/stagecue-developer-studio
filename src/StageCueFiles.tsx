@@ -51,7 +51,7 @@ export function StageCueFiles({
   return (
     <div className="stagecue-files">
       <button disabled={busy} onClick={() => file.current?.click()}>
-        {tr("Open Adventure file")}
+        {tr(developer ? "Open scene file" : "Open Adventure file")}
       </button>
       <input
         ref={file}
@@ -95,7 +95,7 @@ export function StageCueFiles({
           })}>Save all adventures to folder</button>}
           <button disabled={busy} onClick={()=>void run(()=>selectFolder(true))}>Disconnect</button>
         </>}
-        <small>{folder ? "Click Save adventure to write a complete .srs file here. Reopen it with Open Adventure file." : "Without a folder, Save adventure stores changes in this browser only."}</small>
+        <small>{folder ? "Click Save adventure to write a complete .srs file here. Reopen it with Open scene file." : "Without a folder, Save adventure stores changes in this browser only."}</small>
       </div>}
       {developer && !canChooseFolder && <small>Direct folder saving is unavailable here. Use Export Adventure File in Edit to save a copy on your computer.</small>}
       {status && <small role="status">{status}</small>}

@@ -44,6 +44,12 @@ try{
  await page.locator(".developer-library").waitFor();
  assert.equal(await page.locator("header nav, header .help-menu").count(),0);
  await page.locator("header .settings-trigger").waitFor();
+ await page.getByRole("button",{name:"Open scene file",exact:true}).waitFor();
+ for (const [name,host] of [["Abartza portal","abartza.com"],["Stagecue home","stagecue.abartza.com"]]){
+   const link=page.getByRole("link",{name,exact:true});
+   assert.equal(await link.getAttribute("href"),"https://"+host+"/?lang=en");
+   assert.equal(await link.getAttribute("target"),"_blank");
+ }
  const first=custom||pack("demo","1");
  await load(first);
  const before=await library();

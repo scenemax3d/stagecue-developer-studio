@@ -1,4 +1,8 @@
 {
+  "Open scene file": ["פתיחת קובץ סצנה", "Szenendatei öffnen", "Abrir archivo de escena"],
+  "Abartza portal": ["פורטל Abartza", "Abartza-Portal", "Portal de Abartza"],
+  "Stagecue home": ["דף הבית של Stagecue", "Stagecue-Startseite", "Inicio de Stagecue"],
+  "Opens in a new tab": ["נפתח בכרטיסייה חדשה", "Öffnet in einem neuen Tab", "Se abre en otra pestaña"],
   "Restore previous recording": ["שחזור ההקלטה הקודמת", "Vorherige Aufnahme wiederherstellen", "Restaurar grabación anterior"],
   "Undo": ["ביטול פעולה", "Rückgängig", "Deshacer"],
   "Redo": ["ביצוע חוזר", "Wiederholen", "Rehacer"],

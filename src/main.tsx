@@ -18,6 +18,7 @@ import {
   Minus,
   X,
   Copy,
+  ArrowUpRight,
   LibraryBig,
   Ellipsis,
   NotebookPen,
@@ -273,6 +274,14 @@ function Studio() {
             </a>}
           </nav>}
           {view==="player" && !home && <div className="menu-transport transport" ref={setMenuSlot} />}
+          {developer && !playing && <div className="portal-links">
+            <a href={"https://abartza.com/?lang="+locale} target="_blank" rel="noopener noreferrer" title={tr("Opens in a new tab")}>
+              {tr("Abartza portal")} <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <a href={"https://stagecue.abartza.com/?lang="+locale} target="_blank" rel="noopener noreferrer" title={tr("Opens in a new tab")}>
+              {tr("Stagecue home")} <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>}
           {!developer && !playing && <HelpMenu />}
           <button
             className="settings-trigger"

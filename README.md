@@ -6,9 +6,9 @@ Create, rehearse and debug interactive stories in your browser or on Windows. St
 
 ## Browser Studio
 
-[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New adventure** or **Open Adventure file**. In supported browsers, select **Choose save folder** and allow write access. Use **Save all adventures to folder** on the home page to back up the existing library. In Edit, **Save adventure** writes a complete .srs file with all roles, media and stage assets alongside the browser copy. Check the save status for the filename. Edits are only written to disk when you save. Studio creates a numbered copy if a file conflicts or changed outside Studio.
+[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New adventure** or **Open scene file**. In supported browsers, select **Choose save folder** and allow write access. Use **Save all adventures to folder** on the home page to back up the existing library. In Edit, **Save adventure** writes a complete .srs file with all roles, media and stage assets alongside the browser copy. Check the save status for the filename. Edits are only written to disk when you save. Studio creates a numbered copy if a file conflicts or changed outside Studio.
 
-Clearing site data removes your browser library and folder connection. Your .srs files stay on disk. Choose the folder again and use **Open Adventure file** to restore a story. If folder access is unavailable, use **Export Adventure File** in Edit to download a backup.
+Clearing site data removes your browser library and folder connection. Your .srs files stay on disk. Choose the folder again and use **Open scene file** to restore a story. If folder access is unavailable, use **Export Adventure File** in Edit to download a backup.
 
 Under **Cue actions**, **Prerecorded audio** shows the file used by the selected script. Preview it, download the original or replace it with your own recording or audio from any provider. **Generated live** uses a local device voice. You can preview it, attach a recording, or choose one from the library. Editing spoken text switches to live speech. Save the adventure after editing. For a translated take, use **Adventure translations** and select the language and cue.
 
