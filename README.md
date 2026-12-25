@@ -12,6 +12,8 @@ Clearing site data removes your browser library and folder connection. Your .srs
 
 Under **Cue actions**, **Prerecorded audio** shows the file used by the selected script. Preview it, download the original or replace it with your own recording or audio from any provider. **Generated live** uses a local device voice. You can preview it, attach a recording, or choose one from the library. Editing spoken text switches to live speech. Save the adventure after editing. For a translated take, use **Adventure translations** and select the language and cue.
 
+Opening the same .srs again replaces the browser copy, including its roles, media and editing history. Export a backup first if you want to keep local edits. Studio checks package contents and source IDs. A matching filename or title alone does not replace an unrelated adventure. Existing duplicate imports of the same file are moved to **Removed adventures** once, leaving the newest import active. You can restore an older copy there.
+
 After **Use live voice**, choose **Restore previous recording** to reconnect that take without undoing later edits. **Undo** (Ctrl+Z or Cmd+Z) and **Redo** (Ctrl+Y, Ctrl+Shift+Z or Cmd+Shift+Z) track up to 100 edits per script. Typing in one field is grouped. A new edit after Undo replaces the redo branch. Use Save adventure to keep the current state and history in this browser. After undoing a saved edit, save again to update the file on disk.
 
 The browser saves history in IndexedDB, sharing unchanged data and referencing local media. History is not exported. Clearing site data, importing an .srs as a new adventure or using another computer starts a new history. Library operations such as deleting an adventure and creating scripts are outside script history.
@@ -27,6 +29,7 @@ After installing the prerequisites below, run `npm run build:developer`. The fir
 For a smoke test in Chrome run `node tests/developer.mjs local`. To check automatic handoff, supply a local WAV recording of "Good morning my friend. Welcome to the theater." at `packaging/line.wav` and run the following commands.
 
 ```powershell
+node tests/imports.mjs
 node tests/undo.mjs
 node tests/speech-audio.mjs local
 node tests/developer.mjs local packaging/line.wav

@@ -67,6 +67,91 @@ export function scriptsWithDraft(draft: Show) {
         : s,
   );
 }
+// Old browser imports retained the package hash but discarded source IDs.
+// Archive duplicate imports once, keeping their media and edit history recoverable.
+export function archiveRepeatedImports() {
+  const marker = "stagecue.imports-v2";
+  if (!developer || localStorage.getItem(marker)) return;
+  const hidden = new Set(storedIds(removedKey));
+  const seen = new Set<string>();
+  const scenes = [...new Map(projects().map(s=>[sceneOf(s).id,sceneOf(s)])).values()];
+  scenes.reverse().sort((a,b)=>Date.parse(b.added?.at ?? "")-Date.parse(a.added?.at ?? ""));
+  for (const scene of scenes) {
+    const receipt = scene.added;
+    if (receipt?.via!=="imported" || !receipt.packageHash) continue;
+    if (seen.has(receipt.packageHash)) hidden.add(scene.id);
+    seen.add(receipt.packageHash);
+  }
+  if (scenes.length) localStorage.setItem(removedKey,JSON.stringify([...hidden]));
+  localStorage.setItem(marker,"1");
+}
+
+function matchingAdventure(incoming:Show) {
+  const scene = sceneOf(incoming);
+  const receipt = scene.added!;
+  const active = projects();
+  const groups = new Map<string,Show[]>();
+  for (const show of active) {
+    const id=sceneOf(show).id;
+    if (!groups.has(id)) groups.set(id,[]);
+    groups.get(id)!.push(show);
+  }
+  // Prefer an exported workspace ID, then exact bytes, then stable source IDs.
+  // Titles and filenames alone are not reliable identifiers.
+  const candidates = [...groups.values()].map(group=>{
+    const prior=sceneOf(group[0]);
+    const added=prior.added;
+    let score=0;
+    if (receipt.sourceCollection===prior.id) score=4;
+    else if (receipt.packageHash && receipt.packageHash===added?.packageHash) score=3;
+    else if (receipt.sourceCollection && receipt.sourceCollection===added?.sourceCollection) score=2;
+    else if (!receipt.sourceCollection && !added?.sourceCollection && added?.sourceScripts &&
+      JSON.stringify(receipt.sourceScripts)===JSON.stringify(added.sourceScripts) &&
+      (receipt.fileName===added.fileName || scene.title===prior.title)) score=1;
+    return {group,score,at:Date.parse(added?.at ?? "") || 0};
+  });
+  return candidates.filter(x=>x.score).sort((a,b)=>b.score-a.score || b.at-a.at)[0]?.group ?? [];
+}
+
+// Publish the entire role set in one write, only after every media file is staged.
+export async function replaceBrowserImport(scripts:Show[]) {
+  const previous=matchingAdventure(scripts[0]);
+  if (previous.length) {
+    const prior=sceneOf(previous[0]);
+    for (const script of scripts) {
+      const scene=script.collection!;
+      scene.id=prior.id;
+      if (scene.added!.sourceCollection===prior.id && prior.added?.sourceScripts) {
+        // Reopening a local export should still allow importing the author's next revision.
+        scene.added!.sourceCollection=prior.added.sourceCollection;
+        scene.added!.sourceScripts=prior.added.sourceScripts;
+        scene.added!.fileName=prior.added.fileName;
+      }
+    }
+  }
+  const replaced=new Set(previous.map(s=>s.showId));
+  const updated=[...allProjects().filter(s=>!replaced.has(s.showId)),...scripts];
+  localStorage.setItem("stagecue.projects",JSON.stringify(updated));
+  if (previous.length) await discardImportFiles(previous).catch(()=>{});
+}
+
+export async function discardImportFiles(obsolete:Show[]) {
+  const stored=allProjects();
+  const tx=(await openMedia()).transaction("files","readwrite");
+  for (const script of obsolete) {
+    const prefix=script.showId+"/";
+    if (!stored.some(s=>s.showId===script.showId || s.showId.startsWith(prefix)))
+      tx.objectStore("files").delete(IDBKeyRange.bound(prefix,script.showId+"0",false,true));
+  }
+  await new Promise<void>((ok,fail)=>{
+    tx.oncomplete=()=>ok();
+    tx.onabort=()=>fail(tx.error);
+  });
+  const retained=new Set(stored.map(s=>s.scenePackage?.id));
+  const unused=obsolete.flatMap(s=>s.scenePackage && !retained.has(s.scenePackage.id)?[s.scenePackage.id]:[]);
+  await deleteScenePackages(unused);
+}
+
 // Publish the newly staged cast together, including revisions that add or drop roles.
 export async function replaceImportedScene(scripts: Show[]) {
   await loadCatalog();

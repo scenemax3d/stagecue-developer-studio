@@ -5,13 +5,14 @@ import {
   mediaUrl,
   importMedia,
   saveScripts,
-  replaceImportedScene,
+  replaceImportedScene, replaceBrowserImport, discardImportFiles,
   sceneOf,
   sceneScripts,
   scriptsWithDraft,
 } from "./storage";
 import { loadScene, storeSceneEntries } from "./sceneLibrary";
 
+import { developer } from "./localhost";
 import { diskLibrary, libraryRequest } from "./diskLibrary";
 
 type Entries = Record<string, Uint8Array<ArrayBuffer>>;
@@ -111,6 +112,8 @@ export async function exportSrs(draft: Show, itch: boolean | "html" = false) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 export async function importSrs(file: File, source?: {slug: string; checksum: string}, repair?: Show) {
+  if (developer && navigator.locks)
+    return navigator.locks.request("stagecue-browser-import",()=>unpackSrs(file,source,repair));
   if (diskLibrary)
     return navigator.locks.request("stagecue-desktop-import", () => unpackSrs(file, source));
   return unpackSrs(file, source, repair);
@@ -191,7 +194,7 @@ async function unpackSrs(file: File, source?: {slug: string; checksum: string}, 
   const collection = {
     id: crypto.randomUUID(),
     added: { at: new Date().toISOString(), via: "imported", packageHash, gallerySlug: source?.slug,
-      ...(diskLibrary && {
+      ...((developer || diskLibrary) && {
         fileName: file.name.normalize("NFC").toLowerCase(),
         sourceScripts: collected.map(({show}) => show.showId).sort(),
         sourceCollection: collected[0].show.collection?.id,
@@ -209,8 +212,10 @@ async function unpackSrs(file: File, source?: {slug: string; checksum: string}, 
     for (const [i, s] of scripts.entries())
       await importMedia(s.showId, collected[i].files);
     if (diskLibrary) await replaceImportedScene(scripts);
+    else if (developer) await replaceBrowserImport(scripts);
     else await saveScripts(scripts);
   } catch (error) {
+    if (developer) await discardImportFiles(scripts).catch(()=>{});
     if (diskLibrary) await libraryRequest("clean", JSON.stringify({scripts: scripts.map(s => s.showId), packages: []}));
     throw error;
   }

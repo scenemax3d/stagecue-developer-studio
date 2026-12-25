@@ -44,7 +44,7 @@ import {
   Clapperboard,
   SlidersHorizontal,
 } from "lucide-react";
-import { demo, projects, sceneOf, sceneScripts, saveScripts, openDesktopLibrary } from "./storage";
+import { demo, projects, sceneOf, sceneScripts, saveScripts, openDesktopLibrary, archiveRepeatedImports } from "./storage";
 import { castMember, hostedCaptionColor } from "./cast";
 import { rehearsalShow, type Show } from "./model";
 import {
@@ -1300,6 +1300,7 @@ async function openStudio() {
   root.render(<main className="adventure-loading"><div className="adventure-content"><span role="status">{tr("Opening adventure…")}</span><progress aria-label={tr("Opening adventure…")} /></div></main>);
   try {
     await openDesktopLibrary();
+    if (developer) archiveRepeatedImports();
     root.render(<Studio />);
   } catch (error) {
     root.render(<main className="library-startup" role="alert">
