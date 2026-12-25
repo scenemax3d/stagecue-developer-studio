@@ -111,7 +111,7 @@ export async function saveToFolder(show?:Show) {
   const folder = await selection();
   if (!folder) return;
   if (await folder.dir.requestPermission({mode:"readwrite"}) !== "granted")
-    throw Error("Folder access denied. Choose a folder again or export an Adventure File.");
+    throw Error("Folder access denied. Choose a folder again or use Export scene file.");
   return navigator.locks.request("stagecue-save-folder", async()=>{
     if ((await selection())?.id !== folder.id) throw Error("Save folder changed. Try again.");
     const list = show ? [show] : [...new Map(projects().map(s=>[sceneOf(s).id,s])).values()];
@@ -121,7 +121,7 @@ export async function saveToFolder(show?:Show) {
       try {name = await write(folder,item);count++}
       catch(e) {throw Error("Could not save "+sceneOf(item).title+" to "+folder.dir.name+". "+String(e))}
     }
-    const result = show ? name : count+(count===1 ? " adventure" : " adventures");
+    const result = show ? name : count+(count===1 ? " scene" : " scenes");
     return "Saved "+result+" in "+folder.dir.name;
   });
 }

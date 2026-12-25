@@ -23,14 +23,14 @@ async function open(support=true) {
 const click=(p,name)=>p.getByRole("button",{name,exact:true}).click();
 async function save(p,title){
   await p.locator("#scene-title").fill(title);
-  await click(p,"Save adventure");
+  await click(p,"Save scene");
   await p.locator(".statusmsg").filter({hasText:/Saved .* in Stories/}).waitFor().catch(async e=>{console.log(await p.locator(".statusmsg").textContent());throw e});
 }
 try{
   const page=await open();
   await click(page,"Choose save folder");
   await page.getByText("Stories",{exact:true}).waitFor();
-  await click(page,"New adventure");
+  await click(page,"New scene");
   await save(page,"Secret");
   await page.reload();
   await page.getByText("Stories",{exact:true}).waitFor();
@@ -44,10 +44,10 @@ try{
   await save(page,"Third title");
   assert.equal(await page.evaluate(async()=>await (await (await (await folder()).getFileHandle("Secret.srs")).getFile()).text()),"external");
   await page.locator("a[href='#home']").first().click();
-  await click(page,"Save all adventures to folder");
-  await page.getByText(/Saved 1 adventure/).waitFor();
+  await click(page,"Save all scenes to folder");
+  await page.getByText(/Saved 1 scene/).waitFor();
   await page.evaluate(()=>{FileSystemHandle.prototype.requestPermission=async()=>"denied"});
-  await click(page,"Save all adventures to folder");
+  await click(page,"Save all scenes to folder");
   await page.getByText(/Folder access denied/).waitFor();
   await click(page,"Disconnect");
   await page.getByText(/Folder disconnected/).waitFor();

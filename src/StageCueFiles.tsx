@@ -23,7 +23,7 @@ export function StageCueFiles({
   const [status,setStatus] = useState("");
   useEffect(()=>{
     if (!developer || !canChooseFolder) return;
-    const refresh = () => folderName().then(setFolder).catch(()=>setError("Cannot read the save folder. Export an Adventure File instead."));
+    const refresh = () => folderName().then(setFolder).catch(()=>setError("Cannot read the save folder. Use Export scene file instead."));
     void refresh();
     return watchFolder(refresh);
   },[]);
@@ -92,12 +92,12 @@ export function StageCueFiles({
           <strong dir="auto">{folder}</strong>
           {!draft && projects().length>0 && <button disabled={busy} onClick={()=>void run(async()=>{
             setStatus(await saveToFolder() ?? "Choose a folder first.");
-          })}>Save all adventures to folder</button>}
+          })}>{tr("Save all scenes to folder")}</button>}
           <button disabled={busy} onClick={()=>void run(()=>selectFolder(true))}>Disconnect</button>
         </>}
-        <small>{folder ? "Click Save adventure to write a complete .srs file here. Reopen it with Open scene file." : "Without a folder, Save adventure stores changes in this browser only."}</small>
+        <small>{folder ? "Click Save scene to write a complete .srs file here. Reopen it with Open scene file." : "Without a folder, Save scene stores changes in this browser only."}</small>
       </div>}
-      {developer && !canChooseFolder && <small>Direct folder saving is unavailable here. Use Export Adventure File in Edit to save a copy on your computer.</small>}
+      {developer && !canChooseFolder && <small>Direct folder saving is unavailable here. Use Export scene file in Edit to save a copy on your computer.</small>}
       {status && <small role="status">{status}</small>}
       {itch && !error && <small role="status">{busy
         ? "Checking roles and downloading the current SceneMax player…"

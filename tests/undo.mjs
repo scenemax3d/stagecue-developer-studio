@@ -15,12 +15,12 @@ const input=p.locator("#scene-title");
 const key=k=>p.keyboard.press(k);
 const count=async n=>assert.equal(await p.locator(".editcue").count(),n);
 async function save(){
- await click("Save adventure");
+ await click("Save scene");
  await p.locator(".statusmsg").filter({hasText:"Saved in this browser"}).waitFor();
 }
 try {
  await p.goto(url);
- await click("New adventure");
+ await click("New scene");
  await input.click();
  await key("End");
  const before=await input.inputValue();

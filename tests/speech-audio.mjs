@@ -68,9 +68,9 @@ try{
  await (await chooser).setFiles({name:"private-replacement.wav",mimeType:"audio/wav",buffer:wav});
  await panel.getByText("private-replacement.wav").waitFor();
  assert(wav.equals(await download(panel,"Download","new.wav")));
- await button(p,"Save adventure").click();
+ await button(p,"Save scene").click();
  await p.locator(".statusmsg").filter({hasText:"Saved in this browser"}).waitFor();
- const out=extract(await download(p,"Export Adventure File","result.srs"));
+ const out=extract(await download(p,"Export scene file","result.srs"));
  assert(wav.equals(Buffer.from(out[prefix+path(script(out))])));
  for(const [key,value] of Object.entries(original)){
    if(key.includes("/assets/") && key!==prefix+path(script(original))) assert(Buffer.from(value).equals(Buffer.from(out[key])));
@@ -84,7 +84,7 @@ try{
  await panel.getByText("private-replacement.wav").waitFor();
  await button(panel,"Use live voice").click();
  await panel.getByText("Generated live").waitFor();
- await button(p,"Save adventure").click();
+ await button(p,"Save scene").click();
  await p.locator(".statusmsg").filter({hasText:"Saved in this browser"}).waitFor();
  await p.reload();
  const restore=panel.getByRole("button",{name:/Restore previous recording.*private-replacement/});
@@ -92,7 +92,7 @@ try{
  await panel.getByText("private-replacement.wav").waitFor();
  await p.keyboard.press("Control+z");
  await restore.waitFor();
- await button(p,"Save adventure").click();
+ await button(p,"Save scene").click();
  await p.locator(".statusmsg").filter({hasText:"Saved in this browser"}).waitFor();
  await p.reload();
  await redo.click();
@@ -126,7 +126,7 @@ try{
  if(!source){
    const audio=p.locator(".actionlist .speech-audio").nth(1);
    await audio.getByText(name,{exact:true}).waitFor();
-   await p.locator("summary").filter({hasText:"Adventure translations"}).click();
+   await p.locator("summary").filter({hasText:"Scene translations"}).click();
    const translation=p.locator("details .speech-audio").first();
    await translation.getByText(name,{exact:true}).waitFor();
    await translation.locator("input[type=file]").setInputFiles({name:"private-spanish.wav",mimeType:"audio/wav",buffer:wav});

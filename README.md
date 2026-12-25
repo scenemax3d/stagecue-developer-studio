@@ -6,17 +6,17 @@ Create, rehearse and debug interactive stories in your browser or on Windows. St
 
 ## Browser Studio
 
-[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New adventure** or **Open scene file**. In supported browsers, select **Choose save folder** and allow write access. Use **Save all adventures to folder** on the home page to back up the existing library. In Edit, **Save adventure** writes a complete .srs file with all roles, media and stage assets alongside the browser copy. Check the save status for the filename. Edits are only written to disk when you save. Studio creates a numbered copy if a file conflicts or changed outside Studio.
+[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New scene** or **Open scene file**. In supported browsers, select **Choose save folder** and allow write access. Use **Save all scenes to folder** on the home page to back up the existing library. In Edit, **Save scene** writes a complete .srs file with all roles, media and stage assets alongside the browser copy. Check the save status for the filename. Edits are only written to disk when you save. Studio creates a numbered copy if a file conflicts or changed outside Studio.
 
-Clearing site data removes your browser library and folder connection. Your .srs files stay on disk. Choose the folder again and use **Open scene file** to restore a story. If folder access is unavailable, use **Export Adventure File** in Edit to download a backup.
+Clearing site data removes your browser library and folder connection. Your .srs files stay on disk. Choose the folder again and use **Open scene file** to restore a story. If folder access is unavailable, use **Export scene file** in Edit to download a backup.
 
-Under **Cue actions**, **Prerecorded audio** shows the file used by the selected script. Preview it, download the original or replace it with your own recording or audio from any provider. **Generated live** uses a local device voice. You can preview it, attach a recording, or choose one from the library. Editing spoken text switches to live speech. Save the adventure after editing. For a translated take, use **Adventure translations** and select the language and cue.
+Under **Cue actions**, **Prerecorded audio** shows the file used by the selected script. Preview it, download the original or replace it with your own recording or audio from any provider. **Generated live** uses a local device voice. You can preview it, attach a recording, or choose one from the library. Editing spoken text switches to live speech. Save the scene after editing. For a translated take, use **Scene translations** and select the language and cue.
 
-Opening the same .srs again replaces the browser copy, including its roles, media and editing history. Export a backup first if you want to keep local edits. Studio checks package contents and source IDs. A matching filename or title alone does not replace an unrelated adventure. Existing duplicate imports of the same file are moved to **Removed adventures** once, leaving the newest import active. You can restore an older copy there.
+Opening the same .srs again replaces the browser copy, including its roles, media and editing history. Export a backup first if you want to keep local edits. Studio checks package contents and source IDs. A matching filename or title alone does not replace an unrelated scene. Existing duplicate imports of the same file are moved to **Removed scenes** once, leaving the newest import active. You can restore an older copy there.
 
-After **Use live voice**, choose **Restore previous recording** to reconnect that take without undoing later edits. **Undo** (Ctrl+Z or Cmd+Z) and **Redo** (Ctrl+Y, Ctrl+Shift+Z or Cmd+Shift+Z) track up to 100 edits per script. Typing in one field is grouped. A new edit after Undo replaces the redo branch. Use Save adventure to keep the current state and history in this browser. After undoing a saved edit, save again to update the file on disk.
+After **Use live voice**, choose **Restore previous recording** to reconnect that take without undoing later edits. **Undo** (Ctrl+Z or Cmd+Z) and **Redo** (Ctrl+Y, Ctrl+Shift+Z or Cmd+Shift+Z) track up to 100 edits per script. Typing in one field is grouped. A new edit after Undo replaces the redo branch. Use Save scene to keep the current state and history in this browser. After undoing a saved edit, save again to update the file on disk.
 
-The browser saves history in IndexedDB, sharing unchanged data and referencing local media. History is not exported. Clearing site data, importing an .srs as a new adventure or using another computer starts a new history. Library operations such as deleting an adventure and creating scripts are outside script history.
+The browser saves history in IndexedDB, sharing unchanged data and referencing local media. History is not exported. Clearing site data, importing an .srs as a new scene or using another computer starts a new history. Library operations such as deleting an scene and creating scripts are outside script history.
 
 SceneMax runs solo cue handlers locally. Studio downloads public runtime files and speech models as needed. Scripts, media, microphone input and transcripts stay on the device. The browser build has no cloud voice service. Use recordings or an installed local voice. English, German, Spanish and Hebrew have on-device recognition models. Use manual advance when the microphone is unavailable.
 
@@ -37,7 +37,7 @@ node tests/browser-player.mjs
 node tests/browser-player.mjs --html
 ```
 
-The tests use an artificial adventure, monitor requests and keep output in the ignored packaging directory.
+The tests use an artificial scene, monitor requests and keep output in the ignored packaging directory.
 
 ## Try the editor
 

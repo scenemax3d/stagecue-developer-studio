@@ -43,7 +43,7 @@ try {
    console.log("playback", (await page.locator("body").innerText()).slice(0,230));
  }
  await page.locator("a[href='#editor']").click();
- for(const [name,file] of [["Export Adventure File","story.srs"],["Export standalone HTML","story.html"],["Export itch.io ZIP","story.zip"]]){
+ for(const [name,file] of [["Export scene file","story.srs"],["Export standalone HTML","story.html"],["Export itch.io ZIP","story.zip"]]){
    const button = page.getByRole("button",{name,exact:true});
    const download=Promise.race([page.waitForEvent("download",{timeout:120000}),page.locator(".stagecue-files [role=alert]").waitFor({timeout:120000}).then(async()=>{throw Error(await page.locator(".stagecue-files [role=alert]").innerText())})]);
    await button.click();

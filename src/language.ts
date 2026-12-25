@@ -1,4 +1,5 @@
 import messages from "./interface-text.json";
+import { sceneLabels } from "./sceneLabels";
 const languages = {
   he: "עברית",
   en: "English",
@@ -41,6 +42,8 @@ export function switchLanguage(value: Language, remember = true) {
   apply();
 }
 export function tr(key: string): string {
+  if (import.meta.env.MODE === "developer" && Object.hasOwn(sceneLabels,key))
+    return sceneLabels[key][{en:0,he:1,de:2,es:3}[language]];
   if (language === "en") return key;
   return (
     (messages as Record<string, string[]>)[key]?.[
