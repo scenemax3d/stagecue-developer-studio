@@ -1,4 +1,9 @@
 {
+  "Restore previous recording": ["שחזור ההקלטה הקודמת", "Vorherige Aufnahme wiederherstellen", "Restaurar grabación anterior"],
+  "Undo": ["ביטול פעולה", "Rückgängig", "Deshacer"],
+  "Redo": ["ביצוע חוזר", "Wiederholen", "Rehacer"],
+  "Undo history could not be saved.": ["לא ניתן לשמור את היסטוריית העריכה.", "Der Verlauf konnte nicht gespeichert werden.", "No se pudo guardar el historial."],
+  "Undo history is unavailable after reload.": ["היסטוריית העריכה לא תהיה זמינה לאחר טעינה מחדש.", "Nach dem Neuladen ist der Verlauf nicht verfügbar.", "El historial no estará disponible al recargar."],
   "Speech": ["דיבור", "Sprache", "Voz"],
   "Prerecorded audio": ["הקלטה מוכנה", "Aufnahme", "Audio pregrabado"],
   "Generated live": ["דיבור בזמן אמת", "Live erzeugte Sprache", "Voz en tiempo real"],

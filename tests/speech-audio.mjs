@@ -77,8 +77,29 @@ try{
  }
  await p.reload();
  await panel.getByText("private-replacement.wav").waitFor();
+ const undo=button(p,"Undo"),redo=button(p,"Redo");
+ await undo.click();
+ await panel.getByText(name,{exact:true}).waitFor();
+ await p.keyboard.press("Control+y");
+ await panel.getByText("private-replacement.wav").waitFor();
  await button(panel,"Use live voice").click();
  await panel.getByText("Generated live").waitFor();
+ await button(p,"Save adventure").click();
+ await p.locator(".statusmsg").filter({hasText:"Saved in this browser"}).waitFor();
+ await p.reload();
+ const restore=panel.getByRole("button",{name:/Restore previous recording.*private-replacement/});
+ await restore.click();
+ await panel.getByText("private-replacement.wav").waitFor();
+ await p.keyboard.press("Control+z");
+ await restore.waitFor();
+ await button(p,"Save adventure").click();
+ await p.locator(".statusmsg").filter({hasText:"Saved in this browser"}).waitFor();
+ await p.reload();
+ await redo.click();
+ await panel.getByText("private-replacement.wav").waitFor();
+ await undo.click();
+ await restore.waitFor();
+ console.log("Recording restoration and undo/redo across saves and reloads passed");
  assert.equal(await button(panel,"Download").count(),0);
  await button(panel,"Add recording").waitFor();
  await p.evaluate(()=>{
@@ -109,6 +130,9 @@ try{
    const translation=p.locator("details .speech-audio").first();
    await translation.getByText(name,{exact:true}).waitFor();
    await translation.locator("input[type=file]").setInputFiles({name:"private-spanish.wav",mimeType:"audio/wav",buffer:wav});
+   await translation.getByText("private-spanish.wav").waitFor();
+   await button(translation,"Use live voice").click();
+   await translation.getByRole("button",{name:/Restore previous recording.*private-spanish/}).click();
    await translation.getByText("private-spanish.wav").waitFor();
    await panel.getByText("private-replacement.wav").waitFor();
    await audio.getByText(name,{exact:true}).waitFor();

@@ -1240,3 +1240,9 @@ header:has(.menu-transport) {position:sticky;top:0;z-index:5;}
   .actionlist:has(.speech-audio) td:nth-child(2) {grid-row:2;grid-column:1/-1;}
   .actionlist:has(.speech-audio) colgroup {display:none;}
 }
+
+.history-tools {display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.history-tools button,.speech-audio .restore-recording {display:inline-flex;align-items:center;gap:6px;}
+.history-tools button:disabled {opacity:.48;cursor:default;}
+.speech-audio .restore-recording {flex-wrap:wrap;justify-self:start;background:#fff;color:#473679;border-color:#c4b8e6;}
+.restore-recording bdi {font-size:inherit;overflow-wrap:anywhere;}

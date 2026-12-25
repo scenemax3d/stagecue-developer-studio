@@ -91,6 +91,7 @@ const action = z.discriminatedUnion("type", [
     speed: z.number().min(0.75).max(1.5).optional(),
     pitch: z.number().min(-6).max(6).optional(),
     assetId: id.optional(),
+    previousAssetId: id.optional(),
   }),
   z.object({ type: z.literal("wait"), durationMs: ms }),
   z.object({
@@ -128,6 +129,7 @@ const translatedSpeech = z.object({
   text: id.max(2000).optional(),
   voice: z.enum(["noa", "omer", "asaf", "windows"]).optional(),
   assetId: id.optional(),
+  previousAssetId: id.optional(),
 });
 const translation = z.object({
   title: id.optional(),

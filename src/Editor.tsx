@@ -1,3 +1,4 @@
+import { useEditHistory } from "./editHistory";
 import { developer } from "./localhost";
 import { SpeechAudio, storeRecording, attachRecording, type ReplaceSpeech } from "./SpeechAudio";
 import { CastingFields } from "./CastingFields";
@@ -10,6 +11,7 @@ import { importScene, loadScene } from "./sceneLibrary";
 import { localGateway } from "./localhost";
 import { useState, useRef, useEffect } from "react";
 import {
+  Undo2, Redo2,
   Plus,
   Save,
   Copy,
@@ -65,7 +67,10 @@ const fresh = (language:string): Turn => {
   };
 };
 const stitch = (states: Turn[]) =>
-  states.map((t, i) => ({ ...t, nextStateId: states[i + 1]?.id ?? null }));
+  states.map((t, i) => {
+    const nextStateId = states[i+1]?.id ?? null;
+    return t.nextStateId === nextStateId ? t : {...t,nextStateId};
+  });
 export function blankScript(template: Show, newScene: boolean) {
   const language = developer && newScene
     ? {en:"en-US", es:"es-ES", de:"de-DE", he:"he-IL"}[uiLanguage] : template.language;
@@ -204,12 +209,9 @@ export function Editor({
     putMedia: typeof putMedia;
   };
 }) {
-  const [d, set] = useState<Show>(() => ({
-      ...structuredClone(show),
-      collection: sceneOf(show),
-    })),
-    [idx, index] = useState(packageEditor?.cue ?? 0),
-    [msg, note] = useState(saveMessage ?? ""),
+  const history = useEditHistory(show,packageEditor?.cue ?? 0,!packageEditor);
+  const {d,set,idx,index} = history;
+  const [msg, note] = useState(saveMessage ?? ""),
     [preview, setPreview] = useState(""),
     [previewType, setPreviewType] = useState(""),
     [missing, setMissing] = useState<string[]>([]),
@@ -352,6 +354,7 @@ export function Editor({
           message = "Browser copy saved. Folder save failed. " + String(error);
         }
       }
+      if (!await history.checkpoint()) message += " "+tr("Undo history could not be saved.");
       saved(s,message);
       note(message);
     } catch (e) {
@@ -386,6 +389,7 @@ export function Editor({
         ...scriptsWithDraft({ ...d, collection }),
         { ...s, collection },
       ]);
+      await history.checkpoint();
       saved({ ...s, collection });
     } catch (e) {
       note(String(e));
@@ -590,6 +594,7 @@ export function Editor({
     setSaving(true);
     try {
       await saveScripts([...scriptsWithDraft(d), next]);
+      await history.checkpoint();
       saved(next);
     } catch (e) {
       note(String(e));
@@ -597,9 +602,38 @@ export function Editor({
       setSaving(false);
     }
   }
+  const busy = saving || uploadingMedia || importingScene || history.loading;
+  function travel(redo:boolean) {
+    if (busy || !(redo ? history.redo : history.undo)) return;
+    controller.current?.abort();
+    player.current?.dispose();
+    visual.current?.replaceChildren();
+    setPreview("");
+    history.move(redo);
+    note(tr("Unsaved changes"));
+  }
+  useEffect(()=>{
+    if (!history.active) return;
+    function shortcut(e:KeyboardEvent) {
+      if (e.defaultPrevented || e.isComposing || e.altKey || !(e.ctrlKey || e.metaKey)) return;
+      if (e.target instanceof Element && e.target!==document.body && !e.target.closest(".card.editor")) return;
+      // Keep native text undo for incomplete JSON and fields outside the draft.
+      if (e.target instanceof Element && (e.target.matches("textarea.code") && (!actionsValid || !settingsValid)
+          || e.target.closest("[contenteditable=true], [data-native-undo]"))) return;
+      const key=e.code==="KeyZ" ? "z" : e.code==="KeyY" ? "y" : e.key.toLowerCase();
+      const redo=key==="y" || (key==="z" && e.shiftKey);
+      if (!redo && key!=="z") return;
+      e.preventDefault();
+      travel(redo);
+    }
+    window.addEventListener("keydown",shortcut);
+    return ()=>window.removeEventListener("keydown",shortcut);
+  });
   return (
     <>
-      <section className="card editor" inert={saving || (developer && uploadingMedia)} aria-busy={saving || uploadingMedia}>
+      <section className="card editor" inert={saving || (developer && busy)} aria-busy={busy}
+        onChangeCapture={history.active ? history.capture : undefined}
+        onBlurCapture={history.active ? history.boundary : undefined}>
         <div className="tools">
           {!packageEditor?.draftChanged && <button
             className="primary"
@@ -609,6 +643,17 @@ export function Editor({
             <Save />
             {tr(packageEditor ? "Apply cue changes" : "Save adventure")}{" "}
           </button>}
+          {history.active && <div className="history-tools">
+            <button type="button" disabled={busy || !history.undo} onClick={()=>travel(false)}
+              title={tr("Undo")+" (Ctrl+Z / ⌘Z)"} aria-keyshortcuts="Control+z Meta+z">
+              <Undo2 size={17}/>{tr("Undo")}
+            </button>
+            <button type="button" disabled={busy || !history.redo} onClick={()=>travel(true)}
+              title={tr("Redo")+" (Ctrl+Y / ⇧⌘Z)"} aria-keyshortcuts="Control+y Control+Shift+z Meta+Shift+z">
+              <Redo2 size={17}/>{tr("Redo")}
+            </button>
+            {history.warning && <small role="alert">{tr("Undo history is unavailable after reload.")}</small>}
+          </div>}
           {!packageEditor && <button disabled={invalid} onClick={() => createScript(true)}>
             <Plus />
             {tr("New adventure")}
@@ -648,6 +693,7 @@ export function Editor({
                 setSaving(true);
                 try {
                   await save(d);
+                  await history.checkpoint();
                   const next = sceneScripts(d).find(
                     (s) => s.showId === selected,
                   );
@@ -885,7 +931,7 @@ export function Editor({
                     if (track || t.role !== "announcer") return editLine({ expectedText });
                     turn({ expectedText, actions: t.actions.map(a =>
                       a.type === "text_to_speech" && a.text === t.expectedText
-                        ? { ...a, text: expectedText, assetId: undefined } : a) });
+                        ? { ...a, text: expectedText, assetId: undefined, previousAssetId: developer ? a.assetId ?? a.previousAssetId : undefined } : a) });
                   }}
                 />
               </label>
@@ -927,7 +973,7 @@ export function Editor({
                 </div>
               )}
               <AlternativePhrasings
-                key={t.id}
+                key={history.revision+":"+t.id}
                 values={localized ? localized.alternatives ?? [] : t.alternatives}
                 onChange={(alternatives) => editLine({ alternatives })}
               />
@@ -1049,7 +1095,7 @@ export function Editor({
                               <div>
                                 {developer ? <SpeechAudio show={d} cue={t} action={a}
                                   disabled={uploadingMedia} replace={replaceSpeech}
-                                  select={assetId=>turn({actions:t.actions.map(item=>item===a ? {...a,assetId} : item)})}
+                                  select={assetId=>turn({actions:t.actions.map(item=>item===a ? {...a,assetId,previousAssetId:assetId ? undefined : a.assetId ?? a.previousAssetId} : item)})}
                                 /> : <>
                                 <label>
                                   {tr("Voice")}
@@ -1143,6 +1189,7 @@ export function Editor({
                                             ? {
                                                 ...a,
                                                 text: e.target.value,
+                                                previousAssetId: developer ? a.assetId ?? a.previousAssetId : undefined,
                                                 assetId: undefined,
                                               }
                                             : item,
@@ -1411,6 +1458,7 @@ export function Editor({
               accept="audio/*,image/*,video/*"
               onChange={async (e) => {
                 const files = Array.from(e.target.files ?? []);
+                setUploadingMedia(true);
                 e.target.value = "";
                 try {
                   const assets = [...d.assets];
@@ -1424,19 +1472,23 @@ export function Editor({
                     );
                     if (matches.length > 1)
                       throw Error(tr("Ambiguous file mapping:") + " " + f.name);
-                    const a = matches[0] ?? {
+                    let a = matches[0] ?? {
                       id: crypto.randomUUID(),
                       uri: "assets/" + f.name,
                       type,
                     };
                     if (a.type !== type) throw Error(tr("Media type mismatch"));
+                    if (developer && matches.length) {
+                      a = {...a,uri:"assets/"+crypto.randomUUID()+"/"+f.name};
+                      assets[assets.indexOf(matches[0])]=a;
+                    }
                     await (packageEditor?.putMedia ?? putMedia)(d.showId, a.uri, f);
                     if (!matches.length) assets.push(a);
                   }
                   patch({ assets });
                 } catch (ex) {
                   note(String(ex));
-                }
+                } finally {setUploadingMedia(false)}
               }}
             />
             {d.assets.map((a) => (

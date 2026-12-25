@@ -50,16 +50,16 @@ export function attachRecording(show:Show, cue:Turn, action:Speech, asset:Show["
     const line = track.cues[cue.id];
     const spoken = cue.actions.filter(a=>a.type==="text_to_speech");
     old = line.speech?.[spoken.indexOf(action)]?.assetId;
-    const speech = spoken.map((a,i)=>a===action ? {...line.speech?.[i],assetId} : line.speech?.[i] ?? {});
+    const speech = spoken.map((a,i)=>a===action ? {...line.speech?.[i],assetId,previousAssetId:undefined} : line.speech?.[i] ?? {});
     next.translations = {...show.translations,[tag]:{...track,cues:{...track.cues,[cue.id]:{...line,speech}}}};
   } else {
-    next.states = show.states.map(t=>t!==cue ? t : {...t,actions:t.actions.map(a=>a===action ? {...action,assetId} : a)});
+    next.states = show.states.map(t=>t!==cue ? t : {...t,actions:t.actions.map(a=>a===action ? {...action,assetId,previousAssetId:undefined} : a)});
   }
   // Don't include a superseded take in future exports unless another cue or language needs it.
   if (old && !next.states.some(t=>t.watchAudioAssetId===old || t.actions.some(a=>
-      ("assetId" in a && a.assetId===old) || (a.type==="play_video" && a.soundtrackAssetId===old))) &&
+      ("assetId" in a && a.assetId===old) || (a.type==="text_to_speech" && a.previousAssetId===old) || (a.type==="play_video" && a.soundtrackAssetId===old))) &&
       !Object.values(next.translations ?? {}).some(track=>
-        Object.values(track.cues).some(line=>line.speech?.some(a=>a.assetId===old)) ||
+        Object.values(track.cues).some(line=>line.speech?.some(a=>a.assetId===old || a.previousAssetId===old)) ||
         [track.media,track.soundtracks].some(map=>map && (Object.hasOwn(map,old) || Object.values(map).includes(old!)))))
     next.assets = next.assets.filter(a=>a.id!==old);
   return next;
@@ -78,6 +78,8 @@ export function SpeechAudio({show,cue,action,tag,replace,disabled,select}:{
   const live = action.type==="text_to_speech" && !speech.assetId;
   const language = tag ?? show.language;
   const asset = show.assets.find(a=>a.id===speech.assetId);
+  const previousId = tag ? translated?.previousAssetId : action.type==="text_to_speech" ? action.previousAssetId : undefined;
+  const previous = live && show.assets.find(a=>a.type==="audio" && a.id===previousId);
   const filename = asset?.uri.split("/").at(-1);
   const input = useRef<HTMLInputElement>(null);
   const ref = useRef<AbortController|undefined>(undefined);
@@ -148,6 +150,10 @@ export function SpeechAudio({show,cue,action,tag,replace,disabled,select}:{
     </div>
     <small>{tr("Choose your own recording or audio from any service. Files stay on your device.")}</small>
     {asset && select && <button className="switch-live" type="button" disabled={disabled} onClick={()=>select()}>{tr("Use live voice")}</button>}
+    {previous && select && <button type="button" className="restore-recording" disabled={disabled}
+      onClick={()=>select(previous.id)}>
+      {tr("Restore previous recording")} <bdi>({previous.uri.split("/").at(-1)})</bdi>
+    </button>}
     {live && select && !tag && show.assets.some(a=>a.type==="audio") &&
       <select aria-label={tr("Voice recording")} disabled={disabled} value="" onChange={e=>select(e.target.value)}>
         <option value="" disabled>{tr("Choose from library")}</option>

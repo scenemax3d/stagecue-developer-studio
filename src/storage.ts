@@ -59,7 +59,7 @@ export function scriptsWithDraft(draft: Show) {
   const changed =
     JSON.stringify(previous.sceneMax) !== JSON.stringify(draft.sceneMax);
   const listingChanged = JSON.stringify(previous.galleryListing) !== JSON.stringify(draft.galleryListing);
-  return members.map((s) => listingChanged ? {...s, galleryListing: draft.galleryListing} : s).map((s) =>
+  return members.map(s=>developer && draft.collection ? {...s,collection:draft.collection} : s).map((s) => listingChanged ? {...s, galleryListing: draft.galleryListing} : s).map((s) =>
     s.showId === draft.showId
       ? draft
       : changed
@@ -139,6 +139,21 @@ const openMedia = () => legacyDb ??= new Promise<IDBDatabase>((resolve, reject) 
   req.onsuccess = () => resolve(req.result);
   req.onerror = () => reject(req.error);
 });
+// Reserved per-script key outside assets/. Permanent scene deletion also
+// clears this record through the existing script prefix cleanup.
+export async function readEditHistory<T>(id:string) {
+  const store = (await openMedia()).transaction("files").objectStore("files");
+  return readRequest<T|undefined>(store.get(id+"/.history-v1"));
+}
+export async function writeEditHistory(id:string, timeline:unknown) {
+  const tx = (await openMedia()).transaction("files","readwrite");
+  tx.objectStore("files").put(timeline,id+"/.history-v1");
+  await new Promise<void>((ok,fail)=>{
+    tx.oncomplete=()=>ok();
+    tx.onabort=()=>fail(tx.error);
+  });
+}
+
 export async function hasBrowserSceneMedia(show: Show) {
   const files = (await openMedia()).transaction("files").objectStore("files");
   const complete = await Promise.all(sceneScripts(show).map(async script => {

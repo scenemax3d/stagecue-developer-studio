@@ -423,7 +423,7 @@ function Studio() {
         </div>
         {edit ? (
           <Editor
-            key={JSON.stringify(show)}
+            key={developer ? show.showId : JSON.stringify(show)}
             show={show}
             saveMessage={saveMessage}
             saved={(s,message) => {

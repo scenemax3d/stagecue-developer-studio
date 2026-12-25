@@ -66,6 +66,7 @@ export function SceneTranslations({
       <label>
         {tr("New language tag")}{" "}
         <input
+          data-native-undo=""
           placeholder="de-DE"
           value={newTag}
           onChange={(e) => setTag(e.target.value)}
@@ -158,7 +159,9 @@ export function SceneTranslations({
             const setSpeech = (patch: typeof speech) =>
               edit({
                 speech: spoken.map((_, j) =>
-                  j === i ? { ...speech, ...patch } : (line.speech?.[j] ?? {}),
+                  j === i ? { ...speech, ...patch, ...(developer && "assetId" in patch && {
+                    previousAssetId:patch.assetId ? undefined : speech.assetId ?? speech.previousAssetId
+                  }) } : (line.speech?.[j] ?? {}),
                 ),
               });
             return (

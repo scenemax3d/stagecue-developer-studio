@@ -26,6 +26,11 @@ export async function scriptEntries(draft: Show) {
   const show = schema.parse(draft);
   // The time this workspace received the scene belongs to the local library.
   if (show.collection) delete show.collection.added;
+  for (const cue of show.states) for (const action of cue.actions)
+    if (action.type==="text_to_speech") delete action.previousAssetId;
+  for (const track of Object.values(show.translations ?? {}))
+    for (const line of Object.values(track.cues)) for (const speech of line.speech ?? [])
+      delete speech.previousAssetId;
   const entries: Entries = Object.create(null);
   const media: Record<string, string> = Object.create(null);
   for (const asset of show.assets) {
