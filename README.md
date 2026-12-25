@@ -6,7 +6,9 @@ Create, rehearse and debug interactive stories in your browser or on Windows. St
 
 ## Browser Studio
 
-[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New adventure** or **Open Adventure file**. The browser stores the library on this device for this site. Export an **Adventure File** (.srs) to back it up before clearing site data or changing computers.
+[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New adventure** or **Open Adventure file**. In supported browsers, select **Choose save folder** and allow write access. Use **Save all adventures to folder** on the home page to back up the existing library. In Edit, **Save adventure** writes a complete .srs file with all roles, media and stage assets alongside the browser copy. Check the save status for the filename. Edits are only written to disk when you save. Studio creates a numbered copy if a file conflicts or changed outside Studio.
+
+Clearing site data removes your browser library and folder connection. Your .srs files stay on disk. Choose the folder again and use **Open Adventure file** to restore a story. If folder access is unavailable, use **Export Adventure File** in Edit to download a backup.
 
 SceneMax runs solo cue handlers locally. Studio downloads public runtime files and speech models as needed. Scripts, media, microphone input and transcripts stay on the device. The browser build has no cloud voice service. Use recordings or an installed local voice. English, German, Spanish and Hebrew have on-device recognition models. Use manual advance when the microphone is unavailable.
 

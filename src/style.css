@@ -1221,3 +1221,8 @@ header:has(.menu-transport) {position:sticky;top:0;z-index:5;}
 .local-stage div:first-child {transform:rotate(30deg);opacity:.45;}
 .local-stage div:last-child {transform:rotate(-30deg);opacity:.45;}
 @media(max-width:720px){.developer-library .library-hero{grid-template-columns:1fr}.local-stage{display:none}}
+
+.save-folder {display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex-basis:100%;margin-top:6px;}
+.save-folder strong {overflow-wrap:anywhere;}
+.save-folder small {flex-basis:100%;line-height:1.5;}
+.developer-library .save-folder button {background:#d5f2e8;}

@@ -190,6 +190,7 @@ function libraryScenes(scripts: Show[]) {
 }
 
 function Studio() {
+  const [saveMessage,setSaveMessage] = useState<string>();
   const [list, setList] = useState(projects),
     [show, setShow] = useState(
       () =>
@@ -219,7 +220,7 @@ function Studio() {
   const [manage, setManage] = useState<{ id: string; title: string; removed: boolean } | null>(null);
   const removedScenes = React.useMemo(() => libraryScenes(projects(true)), [list]);
   useEffect(() => {
-    const f = () => { closeIntro(); setLoading(null); setView(studioView()); };
+    const f = () => { setSaveMessage(undefined); closeIntro(); setLoading(null); setView(studioView()); };
     window.addEventListener("hashchange", f);
     return () => window.removeEventListener("hashchange", f);
   }, []);
@@ -305,7 +306,7 @@ function Studio() {
           <div className="library-hero">
             <div className="library-intro">
               <h1>{tr("Adventure library")}</h1>
-              {developer && <p className="privacy-note">Your adventures stay in this browser. Speech recognition runs on this device. Export an .srs backup before clearing browser data.</p>}
+              {developer && <p className="privacy-note">Speech recognition and editing run on this device. Choose a folder or export .srs files to keep your work when browser data is cleared.</p>}
               {hosted && <p>{tr("Choose an adventure and allow microphone access when you start rehearsal. Stagecue processes your spoken lines on Abartza’s server.")}</p>}
               <StageCueFiles opened={s => { setList(projects()); activate(s); }} />
             </div>
@@ -424,7 +425,9 @@ function Studio() {
           <Editor
             key={JSON.stringify(show)}
             show={show}
-            saved={(s) => {
+            saveMessage={saveMessage}
+            saved={(s,message) => {
+              setSaveMessage(message);
               setList(projects());
               choose(s);
             }}

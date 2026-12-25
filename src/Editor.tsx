@@ -29,6 +29,7 @@ import {
   putMedia,
   mediaUrl,
 } from "./storage";
+import { saveToFolder } from "./saveFolder";
 import { Playback } from "./playback";
 const multilingual = developer || import.meta.env.VITE_STAGECUE_EDITION === "multilingual";
 const mediaTypes = {
@@ -187,10 +188,12 @@ function JsonField({
 export function Editor({
   show,
   saved,
+  saveMessage,
   packageEditor,
 }: {
   show: Show;
-  saved: (s: Show) => void;
+  saveMessage?: string;
+  saved: (s: Show, message?:string) => void;
   packageEditor?: {
     cue: number;
     draftChanged?: (show: Show, invalid: boolean) => void;
@@ -205,7 +208,7 @@ export function Editor({
       collection: sceneOf(show),
     })),
     [idx, index] = useState(packageEditor?.cue ?? 0),
-    [msg, note] = useState(""),
+    [msg, note] = useState(saveMessage ?? ""),
     [preview, setPreview] = useState(""),
     [previewType, setPreviewType] = useState(""),
     [missing, setMissing] = useState<string[]>([]),
@@ -340,8 +343,16 @@ export function Editor({
     setSaving(true);
     try {
       await save(s);
-      saved(s);
-      note(tr("Saved locally"));
+      let message = developer ? "Saved in this browser only" : tr("Saved locally");
+      if (developer) {
+        try {
+          message = await saveToFolder(s) ?? message;
+        } catch(error) {
+          message = "Browser copy saved. Folder save failed. " + String(error);
+        }
+      }
+      saved(s,message);
+      note(message);
     } catch (e) {
       note(String(e));
     } finally {
@@ -600,7 +611,7 @@ export function Editor({
           {!packageEditor && <StageCueFiles draft={d} opened={saved} disabled={invalid} />}
 
           <span className="statusmsg" role="status">
-            {msg}
+            {saving ? "Saving..." : msg}
           </span>
         </div>
         <div className="editbody">

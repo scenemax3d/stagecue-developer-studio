@@ -55,7 +55,7 @@ export async function scriptEntries(draft: Show) {
   );
   return entries;
 }
-async function packageSrs(draft: Show) {
+export async function packageSrs(draft: Show) {
   const scene = sceneOf(draft);
   const scripts = scriptsWithDraft(draft);
   let entries: Entries = Object.create(null);
