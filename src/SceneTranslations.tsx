@@ -1,3 +1,5 @@
+import { developer } from "./localhost";
+import { SpeechAudio, type ReplaceSpeech } from "./SpeechAudio";
 import { CastingFields } from "./CastingFields";
 import { hostedSpeech } from "./speech";
 import { useState } from "react";
@@ -7,8 +9,10 @@ import type { Show, Translation } from "./model";
 type Tracks = NonNullable<Show["translations"]>;
 export function SceneTranslations({
   show,
-  change,
+  change, replace, disabled,
 }: {
+  replace: ReplaceSpeech;
+  disabled: boolean;
   show: Show;
   change: (tracks: Tracks) => void;
 }) {
@@ -149,7 +153,7 @@ export function SceneTranslations({
               }
             />
           </label>
-          {spoken.map((_, i) => {
+          {spoken.map((action, i) => {
             const speech = line.speech?.[i] ?? {};
             const setSpeech = (patch: typeof speech) =>
               edit({
@@ -161,16 +165,19 @@ export function SceneTranslations({
               <div className="fields" key={i}>
                 <label>
                   {tr("Spoken text")} {i + 1}
+                  {developer && speech.assetId && <small>{tr("Editing spoken text switches to live speech.")}</small>}
                   <textarea
                     dir="auto"
                     lang={tag}
                     placeholder={line.expectedText}
                     value={speech.text ?? ""}
                     onChange={(e) =>
-                      setSpeech({ text: e.target.value || undefined })
+                      setSpeech({ text: e.target.value || undefined, ...(developer && {assetId:undefined}) })
                     }
                   />
                 </label>
+                {developer ? <SpeechAudio show={show} cue={cue} tag={tag} action={action}
+                  disabled={disabled} replace={replace} select={assetId=>setSpeech({assetId})} /> : <>
                 <label>
                   {tr("Voice")}{" "}
                   <select
@@ -191,6 +198,7 @@ export function SceneTranslations({
                   </select>
                 </label>
                 <CastingFields value={speech} inherited={spoken[i]} change={patch => setSpeech({ ...patch, assetId: undefined })} />
+                </>}
                 <label>
                   {tr("Voice recording")}{" "}
                   <select
@@ -206,7 +214,7 @@ export function SceneTranslations({
                       .filter((a) => a.type === "audio")
                       .map((a) => (
                         <option key={a.id} value={a.id}>
-                          {a.id}
+                          {developer ? a.uri.split("/").at(-1) : a.id}
                         </option>
                       ))}
                   </select>

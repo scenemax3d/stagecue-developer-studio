@@ -1226,3 +1226,17 @@ header:has(.menu-transport) {position:sticky;top:0;z-index:5;}
 .save-folder strong {overflow-wrap:anywhere;}
 .save-folder small {flex-basis:100%;line-height:1.5;}
 .developer-library .save-folder button {background:#d5f2e8;}
+
+.speech-audio {flex-basis:100%;grid-column:1/-1;display:grid;gap:7px;padding:12px;margin-bottom:12px;background:#f3f2fa;color:#473679;border:1px solid #d6d0ed;border-radius:9px;overflow-wrap:anywhere;min-width:0;}
+.speech-audio[data-recorded=true] {background:#edf7f3;color:#16594d;border-color:#bfddd3;}
+.speech-audio bdi,.speech-audio span {font-size:14px;color:var(--ink);}
+.speech-audio div {display:flex;flex-wrap:wrap;gap:6px;}
+.speech-audio button {display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;max-width:100%;font-size:13px;}
+.speech-audio small {color:var(--muted);line-height:1.45;}
+.speech-audio small[role=alert] {color:var(--coral);}
+.speech-audio .switch-live {justify-self:start;color:inherit;border:0;padding:2px 0;background:transparent;text-decoration:underline;}
+@media(max-width:620px){
+  .actionlist:has(.speech-audio) tr {display:grid;grid-template-columns:1fr auto auto;align-items:center;}
+  .actionlist:has(.speech-audio) td:nth-child(2) {grid-row:2;grid-column:1/-1;}
+  .actionlist:has(.speech-audio) colgroup {display:none;}
+}

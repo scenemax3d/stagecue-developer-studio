@@ -1,4 +1,5 @@
 import { developer } from "./localhost";
+import { SpeechAudio, storeRecording, attachRecording, type ReplaceSpeech } from "./SpeechAudio";
 import { CastingFields } from "./CastingFields";
 import { castMember, castSpeech, captionColor } from "./cast";
 import { hostedSpeech, synthesizeSpeech } from "./speech";
@@ -499,6 +500,13 @@ export function Editor({
       turn({ actions: [...t.actions, { type: v, assetId: "" }] });
     }
   }
+  const replaceSpeech:ReplaceSpeech = async (cue,action,file,tag) => {
+    setUploadingMedia(true);
+    try {
+      const asset = await storeRecording(d,file);
+      patch(attachRecording(d,cue,action,asset,tag));
+    } finally {setUploadingMedia(false)}
+  };
   async function uploadActionFile(action: MediaAction, file: File) {
     const type = mediaTypes[action.type];
     setUploadingMedia(true);
@@ -591,7 +599,7 @@ export function Editor({
   }
   return (
     <>
-      <section className="card editor" inert={saving} aria-busy={saving}>
+      <section className="card editor" inert={saving || (developer && uploadingMedia)} aria-busy={saving || uploadingMedia}>
         <div className="tools">
           {!packageEditor?.draftChanged && <button
             className="primary"
@@ -711,7 +719,7 @@ export function Editor({
               </fieldset>;
             })}
           </details>
-          <SceneTranslations show={d} change={translations=>patch({translations})} />
+          <SceneTranslations replace={replaceSpeech} disabled={uploadingMedia} show={d} change={translations=>patch({translations})} />
           {!packageEditor && <details className="scene-import">
             <summary>{tr("SceneMax attachment for this script")}</summary>
             <p>
@@ -855,7 +863,7 @@ export function Editor({
                   <input type="color" value={captionColor(d, t)}
                     onChange={e => editCast({captionColor: e.target.value})} />
                 </label>}
-                <CastingFields value={member ?? {}} change={editCast} />
+                {!developer && <CastingFields value={member ?? {}} change={editCast} />}
                 <label>{tr("Pitch (semitones)")} <input type="number" min="-6" max="6" step="0.5"
                   value={member?.pitch ?? ""} placeholder="0"
                   onChange={e => editCast({pitch: e.target.value ? Number(e.target.value) : undefined})} /></label>
@@ -976,7 +984,7 @@ export function Editor({
                       <tr key={i}>
                         <th scope="row">
                           <div className="action-content">
-                            {tr(a.type.replaceAll("_", " "))}
+                            {tr(developer && a.type==="text_to_speech" ? "Speech" : a.type.replaceAll("_", " "))}
                           </div>
                         </th>
                         <td>
@@ -1039,6 +1047,10 @@ export function Editor({
                               </div>
                             ) : a.type === "text_to_speech" ? (
                               <div>
+                                {developer ? <SpeechAudio show={d} cue={t} action={a}
+                                  disabled={uploadingMedia} replace={replaceSpeech}
+                                  select={assetId=>turn({actions:t.actions.map(item=>item===a ? {...a,assetId} : item)})}
+                                /> : <>
                                 <label>
                                   {tr("Voice")}
                                   <select
@@ -1059,7 +1071,6 @@ export function Editor({
                                       })
                                     }
                                   >
-                                    {developer && <option value={a.voice}>Local device voice ({d.language})</option>}
                                     {!developer && (hostedSpeech || multilingual || a.voice === "windows") && (
                                       <option value="windows">{tr(hostedSpeech ? "Studio voice for adventure language" : "Windows voice for adventure language")} ({d.language})</option>
                                     )}
@@ -1077,7 +1088,8 @@ export function Editor({
                                 <CastingFields value={a} inherited={member} disabled={uploadingMedia} change={patch =>
                                   turn({ actions: t.actions.map((item, j) => j === i ? { ...a, ...patch, assetId: undefined } : item) })
                                 } />
-                                {(["speed", "pitch"] as const).map((key) => {
+                                </>}
+                                {(!developer || !a.assetId) && (["speed", "pitch"] as const).map((key) => {
                                   const speed = key === "speed";
                                   const value = a[key] ?? (speed ? 1 : 0);
                                   const label = tr(
@@ -1118,6 +1130,7 @@ export function Editor({
                                 })}
                                 <label>
                                   {tr("Spoken text")}
+                                  {developer && a.assetId && <small>{tr("Editing spoken text switches to live speech.")}</small>}
                                   <textarea
                                     dir="auto"
                                     maxLength={2000}
@@ -1138,9 +1151,8 @@ export function Editor({
                                     }
                                   />
                                 </label>
-                                <button
+                                {!developer && <button
                                   type="button"
-                                  hidden={developer}
                                   disabled={
                                     !a.text.trim() ||
                                     uploadingMedia ||
@@ -1151,10 +1163,12 @@ export function Editor({
                                   {a.assetId
                                     ? tr("Speech ready")
                                     : tr("Generate speech")}
-                                </button>
+                                </button>}
                               </div>
                             ) : "assetId" in a ? (
                               <div className="action-media">
+                                {developer && a.type==="play_audio" && <SpeechAudio show={d} cue={t} action={a}
+                                  disabled={uploadingMedia} replace={replaceSpeech} />}
                                 <select
                                   aria-label={tr("Media file")}
                                   value={a.assetId}
@@ -1182,7 +1196,7 @@ export function Editor({
                                       </option>
                                     ))}
                                 </select>
-                                <label className="action-upload">
+                                {(!developer || a.type!=="play_audio") && <label className="action-upload">
                                   {tr("Browse files…")}
                                   <input
                                     type="file"
@@ -1194,7 +1208,7 @@ export function Editor({
                                       if (file) void uploadActionFile(a, file);
                                     }}
                                   />
-                                </label>
+                                </label>}
                                 {(a.type === "play_audio" || a.type === "play_video") && <label>{tr("Start delay (seconds)")}
                                   <input type="number" min="0" max="3600" step="0.001" value={(a.delayMs ?? 0) / 1000}
                                     onChange={e => turn({actions:t.actions.map((item,j) => j===i ? {...a, delayMs:Math.round(Number(e.target.value)*1000)} : item)})}/>

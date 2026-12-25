@@ -10,6 +10,8 @@ Create, rehearse and debug interactive stories in your browser or on Windows. St
 
 Clearing site data removes your browser library and folder connection. Your .srs files stay on disk. Choose the folder again and use **Open Adventure file** to restore a story. If folder access is unavailable, use **Export Adventure File** in Edit to download a backup.
 
+Under **Cue actions**, **Prerecorded audio** shows the file used by the selected script. Preview it, download the original or replace it with your own recording or audio from any provider. **Generated live** uses a local device voice. You can preview it, attach a recording, or choose one from the library. Editing spoken text switches to live speech. Save the adventure after editing. For a translated take, use **Adventure translations** and select the language and cue.
+
 SceneMax runs solo cue handlers locally. Studio downloads public runtime files and speech models as needed. Scripts, media, microphone input and transcripts stay on the device. The browser build has no cloud voice service. Use recordings or an installed local voice. English, German, Spanish and Hebrew have on-device recognition models. Use manual advance when the microphone is unavailable.
 
 In **Edit**, export standalone HTML for offline playback, or export an itch.io ZIP and upload it as an HTML project with browser playback and Mobile friendly enabled. Leave orientation on Default. Both exports include each role's base script and the matching recognition models. Translations remain in the editable .srs file. Networked scenes and remote videos are unsupported. Large stories require enough memory for packaging.
