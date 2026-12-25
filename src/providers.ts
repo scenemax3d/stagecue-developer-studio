@@ -1,9 +1,10 @@
+import { developer } from "./localhost";
 import {OnDeviceRecognition} from "./onDeviceRecognition";
 import {openMicrophone,inputThreshold,microphonePermissionMessage} from "./microphone";
 import {hosted, installed, localAsr} from "./localhost";
 import type { Hyp } from "./engine";
 import type { Show } from "./model";
-export const multilingualEdition = hosted || import.meta.env.VITE_STAGECUE_EDITION === "multilingual";
+export const multilingualEdition = developer || hosted || import.meta.env.VITE_STAGECUE_EDITION === "multilingual";
 export type Config = Pick<Show["recognition"], "vadThreshold" | "endpointSilenceMs"> & { language: string };
 export type DownloadProgress = {loaded:number; total:number};
 export type Hooks = {
@@ -391,6 +392,7 @@ export class LocalHebrewASRProvider implements RecognitionProvider {
 }
 
 export function studioRecognition(h:Hooks, cfg:Config) {
+  if (developer) return new OnDeviceRecognition(h,cfg);
   if (!hosted) {
     const supported = multilingualEdition ? /^(en|de|es)(-|$)/i : /^he(-|$)/i;
     if (installed && supported.test(cfg.language)) return new OnDeviceRecognition(h,cfg);

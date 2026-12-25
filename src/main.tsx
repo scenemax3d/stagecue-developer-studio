@@ -1,3 +1,4 @@
+import { developer } from "./localhost";
 import { multilingualEdition } from "./providers";
 import { appleMobilePlayback, mobilePlayback, restoreOutput } from "./audioOutput";
 import { tr } from "./language";
@@ -300,16 +301,18 @@ function Studio() {
       )}
       {loading && <AdventureLoading data={loading} covered={!!intro} update={updateLoading} />}
       <main inert={!!loading}>
-        {home ? <section className="scene-library">
+        {home ? <section className={developer ? "scene-library developer-library" : "scene-library"}>
           <div className="library-hero">
             <div className="library-intro">
               <h1>{tr("Adventure library")}</h1>
+              {developer && <p className="privacy-note">Your adventures stay in this browser. Speech recognition runs on this device. Export an .srs backup before clearing browser data.</p>}
               {hosted && <p>{tr("Choose an adventure and allow microphone access when you start rehearsal. Stagecue processes your spoken lines on Abartza’s server.")}</p>}
               <StageCueFiles opened={s => { setList(projects()); activate(s); }} />
             </div>
+            {developer && <div className="local-stage" aria-hidden="true"><div/><div/><div/></div>}
           </div>
           <h2>{tr("Available adventures")} <span>{scenes.length}</span></h2>
-          {!list.length && <button onClick={async () => {
+          {(!list.length || developer) && <button onClick={async () => {
             const next = blankScript(demo, true);
             try { await saveScripts([next]); } catch (error) { window.alert(String(error)); return; }
             setList(projects());
@@ -435,7 +438,7 @@ function Studio() {
         </>}
         <footer>
           <span>Stagecue</span>
-          <span>{tr("Rehearsal workspace")}</span>
+          <span>{developer ? "Developer Studio" : tr("Rehearsal workspace")}</span>
         </footer>
       </main>
     </>
@@ -1138,7 +1141,7 @@ function Player({
                     draw();
                   }}
                 >
-                  {Object.entries(names).map(([v, n]) => (
+                  {Object.entries(names).filter(([v])=> !developer || v !== "browser").map(([v, n]) => (
                     <option value={v} key={v}>
                       {tr(n)}
                     </option>

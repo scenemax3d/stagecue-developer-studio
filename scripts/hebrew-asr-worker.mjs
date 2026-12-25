@@ -7,11 +7,11 @@ let previous = "";
 self.onmessage = async ({ data }) => {
   try {
     if (data.type === "load") {
-      const module = await initASRModule();
+      const module = await initASRModule(data.local?.["asr.wasm"]);
       await Promise.all(
         ["encoder", "decoder", "joiner", "tokens"].map(async (name) => {
           const file = name === "tokens" ? "tokens.txt" : name + ".int8.onnx";
-          const response = await fetch(
+          const response = data.local ? new Response(data.local[file]) : await fetch(
             new URL("./he/" + file, import.meta.url),
           );
           if (!response.ok) throw Error("Cannot load " + file);

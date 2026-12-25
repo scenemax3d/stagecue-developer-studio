@@ -1211,3 +1211,13 @@ header:has(.menu-transport) {position:sticky;top:0;z-index:5;}
   font-size: .9rem;
   color: #d9eee7;
 }
+
+.developer-library .library-hero {grid-template-columns: 3fr 2fr; background:#123f40; color:#fff6df;}
+.developer-library .privacy-note {max-width:46ch; line-height:1.55; color:#c8e9df;margin-bottom:1.5rem;}
+.developer-library .library-hero h1 {font-size:clamp(32px,4vw,58px);}
+.developer-library .stagecue-files button {background:#ffdc93;color:#153a38;border:none;padding:.9em 1.2em;}
+.local-stage {height:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 87%,#ffe398 0 10%,#6c9180 11%,transparent 47%);}
+.local-stage div {position:absolute;inset:0;background:linear-gradient(#ffeda9aa,#ffeda920);clip-path:polygon(48% 0,52% 0,87% 90%,13% 90%);}
+.local-stage div:first-child {transform:rotate(30deg);opacity:.45;}
+.local-stage div:last-child {transform:rotate(-30deg);opacity:.45;}
+@media(max-width:720px){.developer-library .library-hero{grid-template-columns:1fr}.local-stage{display:none}}

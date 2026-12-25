@@ -1,3 +1,4 @@
+import { developer } from "./localhost";
 import { rehearsalGateway } from "./localhost";
 import type { Show } from "./model";
 type Room = NonNullable<Show["sceneMax"]>;
@@ -36,6 +37,7 @@ export async function broadcast(
   signal.throwIfAborted();
   const solo = soloScenes.get(room);
   if (solo) return solo(event);
+  if (developer) throw Error("Attach a local SceneMax stage with solo cue handlers. Multiplayer is unavailable here.");
   const hello = await login(room);
   signal.throwIfAborted();
   await new Promise<void>((resolve, reject) => {

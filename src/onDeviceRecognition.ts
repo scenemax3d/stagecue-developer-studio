@@ -8,7 +8,7 @@ const embedded = import.meta.env?.MODE === "itch";
 function speechAsset(file: string) {
   const local = (globalThis as {stagecueFile?: {url(path:string):string}}).stagecueFile;
   if (local) return local.url("speech-models/v1/" + file);
-  return embedded ? new URL("./speech-models/v1/" + file, import.meta.url).href : "/speech-models/v1/" + file;
+  return embedded ? new URL("./speech-models/v1/" + file, import.meta.url).href : import.meta.env.BASE_URL + "speech-models/v1/" + file;
 }
 type Vosk = { Model: typeof Model };
 declare global {
@@ -20,7 +20,7 @@ let library: Promise<Vosk> | undefined;
 function loadVosk() {
   return (library ??= new Promise<Vosk>((resolve, reject) => {
     const tag = document.createElement("script");
-    tag.src = speechAsset("vosk.js");
+    tag.src = speechAsset(import.meta.env?.MODE === "developer" ? "vosk-local.js" : "vosk.js");
     tag.onload = () => resolve(window.Vosk);
     tag.onerror = () => {
       library = undefined;
@@ -74,7 +74,9 @@ async function createDecoder(
         worker.onerror = (e) => reject(Error(e.message));
         worker.onmessage = ({ data }) =>
           data.type === "ready" ? resolve() : reject(Error(data.message));
-        worker.postMessage({ type: "load" });
+        const files = (globalThis as {stagecueFile?:{blob:(url:string)=>Blob}}).stagecueFile;
+        const local = files && Object.fromEntries(["encoder.int8.onnx","decoder.int8.onnx","joiner.int8.onnx","tokens.txt","asr.wasm"].map(name => [name,files.blob(speechAsset("he/"+name))]));
+        worker.postMessage({ type: "load", local });
       });
     } catch (cause) {
       worker.terminate();
@@ -101,7 +103,7 @@ async function createDecoder(
   }
   if (!["en", "de", "es"].includes(language))
     throw Error(
-      "This language has no installed Stagecue speech model. Choose Browser speech or advance cues manually.",
+      "This language has no installed Stagecue speech model. Advance cues manually or choose the simulator.",
     );
   const vosk = await loadVosk();
   signal.throwIfAborted();

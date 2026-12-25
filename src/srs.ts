@@ -22,7 +22,7 @@ async function read(url: string) {
     throw Error("Missing file: " + url);
   return res;
 }
-async function scriptEntries(draft: Show) {
+export async function scriptEntries(draft: Show) {
   const show = schema.parse(draft);
   // The time this workspace received the scene belongs to the local library.
   if (show.collection) delete show.collection.added;
@@ -84,10 +84,13 @@ async function packageSrs(draft: Show) {
   );
   return new Blob([data], { type: "application/zip" });
 }
-export async function exportSrs(draft: Show, itch = false) {
+export async function exportSrs(draft: Show, itch: boolean | "html" = false) {
   const scene = sceneOf(draft);
-  let file = await packageSrs(draft);
-  if (itch) {
+  const browser = import.meta.env.MODE === "developer";
+  let file = browser && itch
+    ? await (await import("./browserExport")).buildPlayer(scriptsWithDraft(draft), scene.title, itch === "html")
+    : await packageSrs(draft);
+  if (itch && !browser) {
     const response = await fetch("/api/export-itch", {
       method: "POST", headers: {"X-Stagecue-Export": "1"}, body: file,
     });
@@ -98,7 +101,7 @@ export async function exportSrs(draft: Show, itch = false) {
   const a = document.createElement("a");
   a.href = url;
   a.download =
-    (scene.title.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_") || "StageCue") + (itch ? " - itch.io.zip" : ".srs");
+    (scene.title.replace(/[<>:"/\\|?*\x00-\x1f]/g, "_") || "StageCue") + (itch === "html" ? ".html" : itch ? " - itch.io.zip" : ".srs");
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

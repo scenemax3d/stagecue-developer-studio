@@ -10,6 +10,7 @@ async function requestSpeech(
   mode: "prepared" | "live",
   signal?: AbortSignal,
 ) {
+  if (import.meta.env.MODE === "developer") throw Error("Use a device voice or attach a recording.");
   const response = await fetch(import.meta.env.BASE_URL + "api/speech", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

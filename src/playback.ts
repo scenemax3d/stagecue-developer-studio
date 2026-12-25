@@ -1,7 +1,9 @@
+import { developer } from "./localhost";
 import { appleMobilePlayback, mobilePlayback, routeMedia, releaseMedia, selectedOutput } from "./audioOutput";
 import type { Action, Show, Turn } from "./model";
 import { mediaUrl } from "./storage";
 import { youtubeEmbed } from "./youtube";
+import { speakLocal } from "./speakLocal";
 import { hostedSpeech, liveSpeech } from "./speech";
 import { castSpeech } from "./cast";
 import { spokenText } from "./engine";
@@ -439,6 +441,7 @@ export class Playback implements ActionExecutor {
         return;
       }
       if (a.type === "youtube") {
+        if (developer) throw Error("Use a local video instead of a YouTube link.");
         const url = youtubeEmbed(a.url);
         if (!url) throw Error("Invalid YouTube link");
         url.searchParams.set("autoplay", "1");
@@ -512,6 +515,7 @@ export class Playback implements ActionExecutor {
         if (fallback) return execute(fallback, index);
       }
       if (a.type === "text_to_speech" && (!original || original.error)) {
+        if (developer) return speakLocal(a, this.show.language, token);
         const key = JSON.stringify([a.voice, a.elevenVoiceId, a.delivery, a.text, a.speed ?? 1, a.pitch ?? 0]);
         original = this.speech.get(key);
         if (!original || original.error) {

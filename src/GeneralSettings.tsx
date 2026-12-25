@@ -1,3 +1,4 @@
+import { developer } from "./localhost";
 import { hosted } from "./localhost";
 import { languageOptions, tr, type Language } from "./language";
 import { useEffect, useRef, useState } from "react";
@@ -83,7 +84,7 @@ export function GeneralSettings({
         <small>{tr("Stagecue uses this input when you start rehearsal or retry a cue. Browser speech recognition uses the browser’s microphone.")}</small>
       </section>
       <AudioOutputSettings />
-      {!hosted && <VoiceProvider />}
+      {!hosted && !developer && <VoiceProvider />}
       <h3>{tr("Simulator cue button")}</h3>
       <p>
         {tr(

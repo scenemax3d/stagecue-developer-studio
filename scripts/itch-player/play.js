@@ -261,6 +261,7 @@ function paint(shotPrepared = false) {
   const cue = turns[index];
   $("retry").hidden = true;
   if (!cue) {
+    $("stage").querySelectorAll("[data-cue-image]").forEach(img => img.remove());
     stopMic();
     if (frame) frame.style.opacity = "0";
     $("stage").style.removeProperty("background-image");
@@ -339,9 +340,13 @@ async function playActions(cue) {
   $("next").hidden = $("mic").hidden = true;
   const clips = [];
   let cancelled = false;
-  const run = async action => {
+  const run = async (action, index) => {
     if (action.delayMs) await new Promise(resolve => setTimeout(resolve, action.delayMs));
     if (cancelled) return;
+    if (action.speech) {
+      await window.stagecueSpeak(action.speech, language());
+      return;
+    }
     if (action.type === "wait") {
       await new Promise(resolve => setTimeout(resolve, action.durationMs));
       return;
@@ -360,12 +365,16 @@ async function playActions(cue) {
       const media = document.createElement(action.image ? "img" : "video");
       const path = action.image || action.audio;
       media.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:black;z-index:2";
+      $("stage").querySelectorAll("[data-cue-image]").forEach(img => img.remove());
       $("stage").append(media);
       try {
         media.src = offline ? offline.url(path) : path;
         if (action.image) {
           await media.decode();
-          await new Promise(resolve => setTimeout(resolve, action.durationMs));
+          if (!action.durationMs || cue.mode === "parallel" || index === cue.actions.length - 1) {
+            media.dataset.cueImage = "";
+            if (action.durationMs) setTimeout(() => media.remove(), action.durationMs);
+          } else await new Promise(resolve => setTimeout(resolve, action.durationMs));
         } else {
           clips.push(media);
           await new Promise((resolve, reject) => {
@@ -375,7 +384,7 @@ async function playActions(cue) {
           });
         }
       } finally {
-        media.remove();
+        if (!media.hasAttribute("data-cue-image")) media.remove();
       }
       return;
     }
@@ -391,8 +400,9 @@ async function playActions(cue) {
   try {
     const actions = cue.actions ?? [{audio:cue.audio}];
     if (cue.mode === "parallel") await Promise.all(actions.map(run));
-    else for (const action of actions) await run(action);
-  } catch {
+    else for (const [index, action] of actions.entries()) await run(action, index);
+  } catch (error) {
+    $("status").textContent = String(error);
     cancelled = true;
     clips.forEach(clip => clip.pause());
     $("retry").hidden = false;

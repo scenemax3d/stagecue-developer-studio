@@ -4,7 +4,7 @@ async function activeWorker() {
   // ready can still refer to the previous worker when other tabs are
   // open. Only the new worker understands prepare-speech messages.
   const registration = await navigator.serviceWorker.register(
-    "/speech-cache.js?v=6",
+    import.meta.env.BASE_URL + "speech-cache.js?v=7",
   );
   const worker =
     registration.installing ?? registration.waiting ?? registration.active;

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob: data:; style-src 'unsafe-inline'; media-src blob:; img-src data: blob:; connect-src blob:; worker-src blob: data:; frame-src 'self' blob:">
+<title>__TITLE__</title>
+<style>
+  body{margin:0;overflow:hidden;background:#040907;color:#fff9e9;font:18px system-ui}
+  main,video,iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  main{display:grid;place-content:center;text-align:center}
+  button{position:relative;font:600 16px system-ui;padding:.7em 1.4em;color:#ffe9b7;background:#10271ef2;border:1px solid #e8c88c;border-radius:.45em;cursor:pointer}
+  button:hover,button:focus-visible{background:#ffdfa0;color:#122018}
+  #welcome{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:5vh 6vw 10vh;background:linear-gradient(#05140e22 20%,#04100ead 61%,#020c09 100%),var(--art) center/cover}
+  #welcome small{font:600 clamp(12px,1.2vw,18px) system-ui;letter-spacing:.28em;color:#ffdb94;text-shadow:0 1px 5px black}
+  h1{font:normal min(6vw,9vh)/1.04 Georgia,serif;max-width:16em;text-wrap:balance;margin:.25em 0 .55em;text-shadow:0 2px 12px #000}
+  #start{display:flex;align-items:center;gap:.7em;font-size:clamp(17px,1.6vw,26px);background:#ffdfa0;color:#122018;box-shadow:0 6px 24px #0007}
+  #start::before{content:"";border-left:.64em solid;border-block:.4em solid transparent}
+  #start:hover,#start:focus-visible{background:#fff1d2;outline-offset:5px}
+  #welcome [role=status]{position:absolute;bottom:2vh;max-width:95%;font-size:clamp(13px,1.3vw,18px)}
+  #start:disabled {cursor:wait}
+  @media(max-aspect-ratio:1/1){h1{font-size:9vw}}
+  #skip{position:absolute;bottom:4%;right:3%}
+  #full{position:fixed;right:18px;top:16px;padding:.45em;border:0;color:white;line-height:0;background:#061411ce;border-radius:50%}
+  :fullscreen #full{display:none}
+</style>
+<body>
+<main>Preparing __TITLE__…</main>
+<button id="full" hidden title="Full screen" aria-label="Full screen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>

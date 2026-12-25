@@ -1,3 +1,4 @@
+import { developer } from "./localhost";
 import { browserBlob, restoreBlob, type StoredBlob } from "./browserBlob";
 import { spokenText } from "./engine";
 import { hosted, localGateway } from "./localhost";
@@ -246,6 +247,7 @@ export async function mediaUrl(show: Show, asset: Show["assets"][number]) {
     req.onsuccess = () => ok(req.result);
     req.onerror = () => no(req.error);
   });
+  if (developer && !blob) throw Error("Missing local media: " + asset.uri);
   return blob ? URL.createObjectURL(restoreBlob(blob)) : "/" + asset.uri;
 }
 

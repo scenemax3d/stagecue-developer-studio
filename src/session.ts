@@ -1,3 +1,4 @@
+import { developer } from "./localhost";
 import { SpeechPerformance } from "./speechPerformance";
 import { watchDialogue } from "./cast";
 import type { Show, Turn } from "./model";
@@ -52,16 +53,7 @@ export class Session {
     reason: string;
   }[] = [];
   private entry?: { event: string; ctrl: AbortController };
-  // This release includes the chart room as an auxiliary scene. Its camera
-  // pictures and participant holds are already supplied by the cue actions.
-  get recordedScenery() {
-    if (this.show.sceneMax?.projectGuid === "stagecue-exodus-memory" && this.show.version === "6.10")
-      return this.show.states.some(turn => turn.id === "opening" && turn.actions.some(a => a.type === "play_video"));
-
-    return this.show.sceneMax?.projectGuid === "stagecue-titanic-fifth" &&
-      this.show.version === "1.9" &&
-      this.show.states.some(turn => turn.id === "plan" && turn.actions.some(a => a.type === "play_video"));
-  }
+  get recordedScenery() { return false; }
   private enterScene(turn: Turn) {
     const event = turn.sceneEntryEvent;
     if (!event || !this.show.sceneMax || this.recordedScenery || this.entry?.event === event) return;
@@ -117,7 +109,7 @@ export class Session {
     private draw: () => void,
     restoreAfterReload = false,
   ) {
-    this.mode = show.recognition.provider;
+    this.mode = developer && show.recognition.provider === "browser" ? "local-hebrew-asr" : show.recognition.provider;
     this.e = new Engine(show);
     if (restoreAfterReload) {
       try {
@@ -329,7 +321,7 @@ export class Session {
     const p: RecognitionProvider | undefined = this.provider = this.watch ? undefined :
       this.mode === "mock"
         ? new MockRecognitionProvider(h)
-        : this.mode === "browser"
+        : !developer && this.mode === "browser"
           ? new BrowserSpeechRecognitionProvider(h, cfg)
           : studioRecognition(h, cfg);
     try {

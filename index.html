@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#1b2727" />
+    <link rel="icon" href="data:," />
     <title>Stagecue Developer Studio</title>
   </head>
   <body style="margin: 0">
@@ -20,7 +21,7 @@
       const loadingLabels = {he:"טוען…", de:"Wird geladen…", es:"Cargando…"};
       if (Object.hasOwn(loadingLabels, launchLanguage)) document.getElementById("startup").textContent = loadingLabels[launchLanguage];
     </script>
-    <script src="/interface-default.js"></script>
+    <script src="%BASE_URL%interface-default.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

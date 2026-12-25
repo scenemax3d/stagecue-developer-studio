@@ -64,7 +64,7 @@ export function AudioOutputSettings() {
       <button disabled={busy} onClick={() => void test()}>{tr("Test sound")}</button>
       {media && !outputs.some(d => d.label) && <button disabled={busy} onClick={() => void reveal()}>{tr("Show available speakers")}</button>}
     </div>
-    <audio ref={sample} src="/assets/output-test.wav" preload="auto" onEnded={() => setStatus("Test sound finished.")} />
+    <audio ref={sample} src={import.meta.env.BASE_URL + "assets/output-test.wav"} preload="auto" onEnded={() => setStatus("Test sound finished.")} />
     <small role="status">{tr(status)}</small>
   </section>;
 }

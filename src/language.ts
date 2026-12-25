@@ -24,7 +24,7 @@ function allowed(value: unknown): value is Language {
 const embedded = import.meta.env.MODE === "itch";
 const saved = embedded ? null : localStorage.getItem("stagecue.interface-language");
 const initial = window.stagecueDefaultLanguage;
-const requestedLanguage = import.meta.env.MODE === "hosted" && location.hash.startsWith("#play/")
+const requestedLanguage = import.meta.env.MODE === "developer" || (import.meta.env.MODE === "hosted" && location.hash.startsWith("#play/"))
   ? new URLSearchParams(location.search).get("lang") : null;
 export const galleryLanguage = allowed(requestedLanguage) ? requestedLanguage : undefined;
 export let language: Language = galleryLanguage ?? (allowed(saved) ? saved : allowed(initial) ? initial : languageOptions[0].code);

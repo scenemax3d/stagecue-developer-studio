@@ -1,8 +1,30 @@
 # Stagecue Developer Studio
 
-Create, rehearse and debug interactive stories on Windows. Start with an empty library or import a local Stagecue adventure (.srs). Edit cues, attach a SceneMax project, test speech recognition and export a browser ZIP for itch.io. There is no online story catalog in Studio.
+Create, rehearse and debug interactive stories in your browser or on Windows. Start with an empty library or import a local Stagecue adventure (.srs). Edit cues, attach a SceneMax project, test speech recognition and export a browser ZIP for itch.io. There is no online story catalog in Studio.
 
 [User guide](installer/User-guide.md) · [Code signing policy](SIGNING.md) · [MIT license](LICENSE)
+
+## Browser Studio
+
+[Open Developer Studio](https://stagecue.abartza.com/developer/) and choose **New adventure** or **Open Adventure file**. The browser stores the library on this device for this site. Export an **Adventure File** (.srs) to back it up before clearing site data or changing computers.
+
+SceneMax runs solo cue handlers locally. Studio downloads public runtime files and speech models as needed. Scripts, media, microphone input and transcripts stay on the device. The browser build has no cloud voice service. Use recordings or an installed local voice. English, German, Spanish and Hebrew have on-device recognition models. Use manual advance when the microphone is unavailable.
+
+In **Edit**, export standalone HTML for offline playback, or export an itch.io ZIP and upload it as an HTML project with browser playback and Mobile friendly enabled. Leave orientation on Default. Both exports include each role's base script and the matching recognition models. Translations remain in the editable .srs file. Networked scenes and remote videos are unsupported. Large stories require enough memory for packaging.
+
+### Build and check the browser edition
+
+After installing the prerequisites below, run `npm run build:developer`. The first build downloads public components and caches speech models under `packaging/developer-models`. Serve only `dist/` at `/developer/` over HTTPS with no API or upload handler. Serve .mjs as JavaScript, .wasm as application/wasm and .gz as raw archives. The Vosk decoder needs JavaScript evaluation permission only on the vosk-worker.js response. Allow WebAssembly compilation on the page and workers.
+
+For a smoke test in Chrome run `node tests/developer.mjs local`. To check automatic handoff, supply a local WAV recording of "Good morning my friend. Welcome to the theater." at `packaging/line.wav` and run the following commands.
+
+```powershell
+node tests/developer.mjs local packaging/line.wav
+node tests/browser-player.mjs
+node tests/browser-player.mjs --html
+```
+
+The tests use an artificial adventure, monitor requests and keep output in the ignored packaging directory.
 
 ## Try the editor
 

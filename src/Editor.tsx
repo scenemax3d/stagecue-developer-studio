@@ -1,7 +1,8 @@
+import { developer } from "./localhost";
 import { CastingFields } from "./CastingFields";
 import { castMember, castSpeech, captionColor } from "./cast";
 import { hostedSpeech, synthesizeSpeech } from "./speech";
-import { tr } from "./language";
+import { tr, language as uiLanguage } from "./language";
 import { SceneTranslations } from "./SceneTranslations";
 import { StageCueFiles } from "./StageCueFiles";
 import { importScene, loadScene } from "./sceneLibrary";
@@ -29,7 +30,7 @@ import {
   mediaUrl,
 } from "./storage";
 import { Playback } from "./playback";
-const multilingual = import.meta.env.VITE_STAGECUE_EDITION === "multilingual";
+const multilingual = developer || import.meta.env.VITE_STAGECUE_EDITION === "multilingual";
 const mediaTypes = {
   play_audio: "audio",
   show_image: "image",
@@ -42,23 +43,34 @@ type MediaAction = Extract<
 type ActionChoice =
   keyof typeof mediaTypes | "text_to_speech" | "wait" | "youtube" | "scenemax";
 
-const fresh = (): Turn => ({
+const starterLines: Record<string, [string,string]> = {
+  en: ["Actor", "New line"],
+  es: ["Actor", "Nueva frase"],
+  de: ["Darsteller", "Neue Zeile"],
+  he: ["\u05d4\u05e9\u05d7\u05e7\u05df", "\u05e9\u05d5\u05e8\u05d4 \u05d7\u05d3\u05e9\u05d4"],
+};
+const fresh = (language:string): Turn => {
+  const [actor, expectedText] = starterLines[developer ? language.split("-")[0] : "he"] ?? starterLines.en;
+  return {
   id: "cue-" + crypto.randomUUID().slice(0, 8),
-  actor: "השחקן",
+  actor,
   kind: "human_line",
-  expectedText: "שורה חדשה",
+  expectedText,
   alternatives: [],
   trigger: { mode: "composite", requireCurrentLine: true },
   actions: [],
   nextStateId: null,
-});
+  };
+};
 const stitch = (states: Turn[]) =>
   states.map((t, i) => ({ ...t, nextStateId: states[i + 1]?.id ?? null }));
 export function blankScript(template: Show, newScene: boolean) {
-  const line = fresh();
+  const language = developer && newScene
+    ? {en:"en-US", es:"es-ES", de:"de-DE", he:"he-IL"}[uiLanguage] : template.language;
+  const line = fresh(language);
   return schema.parse({
     schemaVersion: "1.0", version: "1", recognition: template.recognition,
-    language: template.language, showId: crypto.randomUUID(), title: tr("Untitled script"),
+    language, showId: crypto.randomUUID(), title: tr("Untitled script"),
     collection: newScene ? {
       id: crypto.randomUUID(), title: tr("Untitled adventure"),
       added: { at: new Date().toISOString(), via: "created" },
@@ -582,7 +594,7 @@ export function Editor({
             <Plus />
             {tr("New adventure")}
           </button>}
-          {unpreparedSpeech.length > 0 && <button disabled={invalid} onClick={() => void generateSpeech(unpreparedSpeech)}>
+          {!developer && unpreparedSpeech.length > 0 && <button disabled={invalid} onClick={() => void generateSpeech(unpreparedSpeech)}>
             {tr("Prepare script audio")} ({unpreparedSpeech.length})
           </button>}
           {!packageEditor && <StageCueFiles draft={d} opened={saved} disabled={invalid} />}
@@ -737,7 +749,7 @@ export function Editor({
                 <button
                   title={tr("Add cue")}
                   onClick={() =>
-                    sequence([...d.states, fresh()], d.states.length)
+                    sequence([...d.states, fresh(d.language)], d.states.length)
                   }
                 >
                   <Plus />
@@ -916,7 +928,7 @@ export function Editor({
                   <option value="show_image">{tr("Show image")}</option>
                   <option value="play_video">{tr("Play video")}</option>
                   <option value="wait">{tr("Wait")}</option>
-                  <option value="youtube">{tr("YouTube clip")}</option>
+                  {!developer && <option value="youtube">{tr("YouTube clip")}</option>}
                   <option value="scenemax">{tr("SceneMax broadcast")}</option>
                 </select>
                 <button type="button" onClick={addAction}>
@@ -1036,16 +1048,17 @@ export function Editor({
                                       })
                                     }
                                   >
-                                    {(hostedSpeech || multilingual || a.voice === "windows") && (
+                                    {developer && <option value={a.voice}>Local device voice ({d.language})</option>}
+                                    {!developer && (hostedSpeech || multilingual || a.voice === "windows") && (
                                       <option value="windows">{tr(hostedSpeech ? "Studio voice for adventure language" : "Windows voice for adventure language")} ({d.language})</option>
                                     )}
-                                    {(!multilingual || a.voice === "noa" || (hostedSpeech && d.language.startsWith("he"))) && <option value="noa">
+                                    {!developer && (!multilingual || a.voice === "noa" || (hostedSpeech && d.language.startsWith("he"))) && <option value="noa">
                                       {tr("Noa · Hebrew")}
                                     </option>}
-                                    {(!multilingual || a.voice === "omer" || (hostedSpeech && d.language.startsWith("he"))) && <option value="omer">
+                                    {!developer && (!multilingual || a.voice === "omer" || (hostedSpeech && d.language.startsWith("he"))) && <option value="omer">
                                       {tr("Omer · bundled Hebrew")}
                                     </option>}
-                                    {(!hostedSpeech || a.voice === "asaf") && <option value="asaf">
+                                    {!developer && (!hostedSpeech || a.voice === "asaf") && <option value="asaf">
                                       {tr(hostedSpeech ? "Asaf (performed by Omer)" : "Asaf · Windows Hebrew")}
                                     </option>}
                                   </select>
@@ -1116,6 +1129,7 @@ export function Editor({
                                 </label>
                                 <button
                                   type="button"
+                                  hidden={developer}
                                   disabled={
                                     !a.text.trim() ||
                                     uploadingMedia ||

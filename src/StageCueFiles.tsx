@@ -1,4 +1,4 @@
-import { installed } from "./localhost";
+import { installed, developer } from "./localhost";
 import { tr } from "./language";
 import { message } from "./language";
 import { useState, useRef } from "react";
@@ -53,8 +53,13 @@ export function StageCueFiles({
           {tr("Export Adventure File")}
         </button>
       )}
-      {draft && installed && (
-        <button disabled={busy || disabled} onClick={() => void run(() => exportSrs(draft, true), true)} title="Export all roles in their base languages. Requires internet access.">
+      {draft && developer && (
+        <button disabled={busy || disabled} onClick={() => void run(() => exportSrs(draft, "html"))} title="Save a single offline file with all roles and local speech models">
+          Export standalone HTML
+        </button>
+      )}
+      {draft && (installed || developer) && (
+        <button disabled={busy || disabled} onClick={() => void run(() => exportSrs(draft, true), true)} title="Package all roles in their base languages. Only public player components are downloaded.">
           Export itch.io ZIP
         </button>
       )}

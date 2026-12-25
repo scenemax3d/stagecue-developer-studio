@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="captions.css">
+<link rel="stylesheet" href="theater.css">
+<main>
+  <div id="stage"></div>
+  <header>
+    <p>Stagecue &nbsp; / &nbsp; A theater adventure</p>
+    <h1>__TITLE__</h1>
+    <h2>Choose your role</h2>
+    <nav>__ROLES__</nav>
+    <section id="check" aria-label="Microphone check">
+      <label for="input"><svg><use href="#mic-icon"/></svg> Microphone</label>
+      <div class="check-row">
+        <select id="input"><option value="">Automatic</option></select>
+      </div>
+      <div id="test-level" role="meter" aria-label="Test input level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      <div id="feedback" role="status">Opening microphone…</div>
+    </section>
+    <footer>
+      <div class="tags">__VALUES__</div>
+      <a href="https://abartza.com/" target="_blank" rel="noopener noreferrer">by Abartza.com</a>
+    </footer>
+  </header>
+  <div id="intro" hidden><div id="caption"><div id="line"></div><div id="role"></div></div>
+    <button id="start"></button><button id="next"></button><button id="mic"></button>
+    <button id="more"></button><span id="status"></span>
+  </div>
+  <button id="retry" hidden>Retry audio</button>
+</main>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="mic-icon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3"/></symbol>
+</defs></svg>
+<div id="turn" role="status"><svg><use href="#mic-icon"/></svg><strong>Speak now</strong></div>
+<div id="sound" hidden>
+  <button id="choose" aria-label="Choose microphone" aria-expanded="false">
+    <svg><use href="#mic-icon"/></svg>
+    <span id="level" role="meter" aria-label="Microphone volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></span>
+  </button>
+  <div id="devices" hidden></div>
+</div>
+<div id="controls">
+  <button id="home" hidden title="Back to roles" aria-label="Back to roles"><svg viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v11h-6v-7H9v7H3Z"/></svg></button>
+  <button id="exit" title="Close app" aria-label="Close app"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+</div>
+<script type="module" src="theater.js"></script>
+</html>
